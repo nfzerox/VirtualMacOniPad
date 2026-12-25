@@ -2,7 +2,7 @@
 
 People have dreamed of running macOS on iPad for [more](https://www.macstories.net/stories/macpad-how-i-created-the-hybrid-mac-ipad-laptop-and-tablet-that-apple-wont-make/) [than](https://github.com/khanhduytran0/MacWSBootingGuide) [a](https://khronokernel.com/apple/silicon/2021/01/17/QEMU-AS.html) [decade](https://worthdoingbadly.com/macappsios/). Today, that dream comes true. With Virtual Mac, iPad finally breaks free from iPadOS, enabling pro apps like Xcode, Terminal, Final Cut Pro, Logic Pro, and Pixelmator Pro to run directly on device. Requires iPad Pro (M1, M2) or iPad Air (M1) running iPadOS 14 up to 16.3.1.
 
-Running a newer version of iPadOS? Use [Henge](https://github.com/Leviidev/Henge) or [macPad](https://github.com/DCMMC/macPad) instead. [Learn more.](https://github.com/nfzerox/VirtualMacOniPad#how-can-i-run-macos-if-my-ipad-is-running-a-newer-version-of-ipados)
+Running a newer version of iPadOS? Use [Henge](https://github.com/Leviidev/Henge), [macOS on iPad](https://github.com/nfzerox/macOSOniPad), or [macPad](https://github.com/DCMMC/macPad) instead. [Learn more.](https://github.com/nfzerox/VirtualMacOniPad#how-can-i-run-macos-if-my-ipad-is-running-a-newer-version-of-ipados)
 
 ![Screenshot of Virtual Mac on iPad](VirtualMac/screenshots/VirtualMac.png)
 
@@ -25,6 +25,8 @@ Virtual Mac on iPad requires an iPad Pro (M1, M2) or iPad Air (M1) running iPadO
 
 If your iPad is running a newer version of iPadOS, you can use either:
 - [Henge](https://github.com/Leviidev/Henge): A fast, easy-to-use JIT-based macOS emulator that works on the latest iPadOS and iOS. It doesn't require a jailbreak or complex configuration, and is recommended for most users.
+- [macOS on iPad](https://github.com/nfzerox/macOSOniPad): Run macOS Golden Gate 27 natively (bare metal) on iPad Pro 11-inch (A12Z). Requires Waveshare RP2350-USB-A for tethered boot.
+- [Refract](https://github.com/CelestialSayuki/refract): Run macOS Monterey 12 natively (bare metal) on iPad Air 2 (A8X). Requires a computer for tethered boot.
 - [macPad](https://github.com/DCMMC/macPad): Run macOS userland and apps at native performance on iPadOS, at the cost of app compatibility and configuration complexity. This is for advanced users who are comfortable with using frontier coding agents to troubleshoot.
 
 Virtualizing on iPadOS 16.4 or later with hardware hypervisor presents additional challenges because [Hypervisor support was removed from the iPadOS XNU kernel](https://x.com/UTMapp/status/1708907045314035986). Contributions are welcome!
