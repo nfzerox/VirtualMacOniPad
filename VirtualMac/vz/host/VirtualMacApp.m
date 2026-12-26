@@ -1190,8 +1190,13 @@ static void scheduleInputSelfTest(void) {
     });
 }
 
+static dispatch_source_t gInputCommandMonitor;
+static BOOL gInputCommandsActive;
+
 static void pollInputCommand(void) {
     NSString *path = @"/tmp/vz-input-command";
+    if (!gInputCommandsActive || access(path.fileSystemRepresentation, F_OK) != 0)
+        return;
     NSString *command = [NSString stringWithContentsOfFile:path
                                                   encoding:NSUTF8StringEncoding
                                                      error:nil];
@@ -1282,8 +1287,48 @@ static void pollInputCommand(void) {
                    command.UTF8String);
         }
     }
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 100 * NSEC_PER_MSEC),
-                   dispatch_get_main_queue(), ^{ pollInputCommand(); });
+}
+
+// The command is unlinked after each read, so watch its parent for new files.
+static void startInputCommandMonitor(void) {
+    if (gInputCommandsActive)
+        return;
+    gInputCommandsActive = YES;
+    int fd = open("/tmp", O_EVTONLY | O_CLOEXEC);
+    if (fd < 0)
+        return;
+    dispatch_source_t monitor = dispatch_source_create(
+        DISPATCH_SOURCE_TYPE_VNODE, fd, DISPATCH_VNODE_WRITE,
+        dispatch_get_main_queue());
+    if (!monitor) {
+        close(fd);
+        return;
+    }
+    gInputCommandMonitor = monitor;
+    dispatch_source_set_cancel_handler(monitor, ^{ close(fd); });
+    dispatch_source_set_registration_handler(monitor, ^{ pollInputCommand(); });
+    dispatch_source_set_event_handler(monitor, ^{
+        // Coalesce unrelated /tmp traffic and let the writer finish the command.
+        dispatch_retain(monitor);
+        dispatch_suspend(monitor);
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 100 * NSEC_PER_MSEC),
+                       dispatch_get_main_queue(), ^{
+            if (!dispatch_source_testcancel(monitor))
+                pollInputCommand();
+            dispatch_resume(monitor);
+            dispatch_release(monitor);
+        });
+    });
+    dispatch_resume(monitor);
+}
+
+static void stopInputCommandMonitor(void) {
+    gInputCommandsActive = NO;
+    if (!gInputCommandMonitor)
+        return;
+    dispatch_source_cancel(gInputCommandMonitor);
+    dispatch_release(gInputCommandMonitor);
+    gInputCommandMonitor = NULL;
 }
 
 static BOOL gForceStopPending;
@@ -1349,6 +1394,8 @@ static void startControlMonitor(void) {
         dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC),
         NSEC_PER_SEC, NSEC_PER_SEC / 10);
     dispatch_source_set_event_handler(gControlTimer, ^{
+        // Retry slow writes and cover hosts where the directory cannot be watched.
+        pollInputCommand();
         if (unlink("/tmp/vz-request-guest-stop") == 0)
             forceStopVirtualMachine();
         if (unlink("/tmp/vz-request-force-stop") == 0)
@@ -4177,6 +4224,7 @@ static void VZWriteInstallationAttempt(NSString *attemptPath, NSString *state,
 
 - (void)finishVMAndShowLibraryWithError:(NSError *)error
 {
+    stopInputCommandMonitor();
     setVMJetsamProtection(NO);
     gSoftwareKeyboardRequested = NO;
     [gGamepadBridge detachFromVirtualMachine];
@@ -5187,7 +5235,7 @@ static void activateFramebuffer(void) {
     printf("[VirtualMac] input focus after-start requested=%d active=%d window=%p\n",
            inputFocused, [gInputView isFirstResponder], gInputView.window);
     scheduleInputSelfTest();
-    pollInputCommand();
+    startInputCommandMonitor();
     logFramebufferState(view, framebuffer, "activated");
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
                    dispatch_get_main_queue(), ^{
