@@ -24,7 +24,7 @@ Virtual Mac on iPad requires an iPad Pro (M1, M2) or iPad Air (M1) running iPadO
 ### How can I run macOS if my iPad is running a newer version of iPadOS?
 
 If your iPad is running a newer version of iPadOS, you can use either:
-- [Henge](https://github.com/Leviidev/Henge): A fast, easy-to-use JIT-based macOS emulator that works on the latest iPadOS and iOS. It doesn't require a jailbreak or complex configuration, and is recommended for most users.
+- [iDream](https://github.com/JacobSalih/iDream) or [Henge](https://github.com/Leviidev/Henge): Fast, easy-to-use JIT-based macOS emulators that work on the latest iPadOS and iOS, without jailbreaking or setting up complex configuration. These are recommended for most users.
 - [macOS on iPad](https://github.com/nfzerox/macOSOniPad): Run macOS Golden Gate 27 natively (bare metal) on iPad Pro 11-inch (A12Z). Requires Waveshare RP2350-USB-A for tethered boot.
 - [Refract](https://github.com/CelestialSayuki/refract): Run macOS Monterey 12 natively (bare metal) on iPad Air 2 (A8X). Requires a computer for tethered boot.
 - [macPad](https://github.com/DCMMC/macPad): Run macOS userland and apps at native performance on iPadOS, at the cost of app compatibility and configuration complexity. This is for advanced users who are comfortable with using frontier coding agents to troubleshoot.
