@@ -71,7 +71,14 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$ICONSET" -o "$RESOURCES/VirtualMac.icns"
 
+# Share menu extension ("Send with iPad AirDrop"). Sign it before the app.
+mkdir -p "$CONTENTS/PlugIns"
+OUT="$CONTENTS/PlugIns" ICON="$RESOURCES/VirtualMac.icns" \
+    "$VZ_REPO_ROOT/vz/guest/share/build.sh"
+
+xattr -cr "$APP"
 codesign --force --sign - "$APP"
+codesign --verify --strict --deep "$APP"
 
 cp "$OPENGL_OUT/OpenGLPVGCompat.dylib" "$OUT/OpenGLPVGCompat.dylib"
 cp "$GAMEPAD_RECEIVER" "$OUT/VirtualMacGamepadReceiver"

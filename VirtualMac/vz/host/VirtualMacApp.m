@@ -16,6 +16,7 @@
 #import "VZLocalization.h"
 #import "VZSupport.h"
 #import "VZGuestTools.h"
+#import "VZGuestShare.h"
 #import "VZGuestRuntimePolicy.h"
 #import "VZTrackpadScrollBridge.h"
 #import "VZNativeTouchIdentity.h"
@@ -335,6 +336,84 @@ static UIViewController *VZTopPresentedController(UIViewController *controller)
            !controller.presentedViewController.isBeingDismissed)
         controller = controller.presentedViewController;
     return controller;
+}
+
+static BOOL gGuestShareSheetOpen;
+
+// The share sheet draws app icons with CoreImage, which needs Metal. Without it
+// CoreImage falls back to OpenGL ES and calls a null entry point in this app
+// (CI::GLContext::init), which ends the app and the VM. The GPU classes in
+// VirtualMac.entitlements provide Metal; check, because a crash costs the VM.
+static BOOL VZCoreImageCanUseMetal(void) {
+    id<MTLDevice> device = [MTLCreateSystemDefaultDevice() autorelease];
+    // The same test CoreImage makes before it picks Metal.
+    BOOL supported = [device supportsFamily:MTLGPUFamilyApple2];
+    id<MTLCommandQueue> queue = supported
+        ? [[device newCommandQueue] autorelease] : nil;
+    printf("[VirtualMac] share sheet graphics device=%s supported=%d "
+           "queue=%d\n", device.name.UTF8String ?: "none", supported,
+           queue != nil);
+    return queue != nil;
+}
+
+// "Send with iPad AirDrop" in macOS (VZGuestShare.h).
+NSString *VZPresentGuestShareSheet(NSArray<NSURL *> *items,
+                                   void (^completion)(BOOL sent))
+{
+    if (gGuestShareSheetOpen)
+        return @"busy";
+    UIViewController *root = gInputView.window.rootViewController;
+    if (!root || UIApplication.sharedApplication.applicationState !=
+            UIApplicationStateActive)
+        return @"inactive";
+    // Settings or another panel is open; don't stack the sheet on top of it.
+    if (root.presentedViewController)
+        return @"busy";
+    if (!VZCoreImageCanUseMetal())
+        return @"graphics_unavailable";
+    UIActivityViewController *sheet = [[[UIActivityViewController alloc]
+        initWithActivityItems:items applicationActivities:nil] autorelease];
+    // These need usage descriptions this app doesn't declare. iPadOS ends an
+    // app that asks without one, and the VM would go with it.
+    sheet.excludedActivityTypes = @[UIActivityTypeSaveToCameraRoll,
+                                    UIActivityTypeAssignToContact];
+    sheet.popoverPresentationController.sourceView = root.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(
+        CGRectGetMidX(root.view.bounds), CGRectGetMidY(root.view.bounds), 0, 0);
+    sheet.popoverPresentationController.permittedArrowDirections = 0;
+    __block BOOL closed = NO;
+    void (^close)(BOOL) = [[^(BOOL sent) {
+        if (closed)
+            return;
+        closed = YES;
+        gGuestShareSheetOpen = NO;
+        if (GCKeyboard.coalescedKeyboard || gSoftwareKeyboardRequested)
+            [gInputView becomeFirstResponder];
+        completion(sent);
+    } copy] autorelease];
+    sheet.completionWithItemsHandler = ^(UIActivityType type, BOOL completed,
+                                         NSArray *returned, NSError *error) {
+        (void)returned;
+        printf("[VirtualMac] share sheet closed activity=%s completed=%d "
+               "error=%s\n", type.UTF8String ?: "(none)", completed,
+               error.localizedDescription.UTF8String ?: "none");
+        // Cancelling an activity returns to the sheet, which stays open.
+        if (!type || completed)
+            close(completed);
+    };
+    // The mouse and keyboard must return to macOS however the sheet went away,
+    // so don't rely on the handler alone.
+    [NSTimer scheduledTimerWithTimeInterval:1 repeats:YES
+                                      block:^(NSTimer *timer) {
+        if (!closed && root.presentedViewController)
+            return;
+        [timer invalidate];
+        close(YES);  // the outcome is unknown, so keep the files for now
+    }];
+    gGuestShareSheetOpen = YES;
+    [gInputView resignFirstResponder];
+    [root presentViewController:sheet animated:YES completion:nil];
+    return nil;
 }
 
 static void VZContinueAfterRootHideInformation(
@@ -1144,7 +1223,7 @@ static void installGCMouse(void) {
         // UIKit hover is the authoritative absolute path for a trackpad.
         // Some devices also appear as GCMouse; accepting both makes motion
         // jump or hit artificial edges after system UI steals the pointer.
-        if (gUIKitHoverActive)
+        if (gUIKitHoverActive || gGuestShareSheetOpen)
             return;
         sendMouseDelta(deltaX, deltaY);
     };
@@ -1152,19 +1231,19 @@ static void installGCMouse(void) {
         ^(GCControllerButtonInput *button, float value, BOOL pressed) {
         (void)button;
         (void)value;
-        sendMouseButton(1, pressed);
+        sendMouseButton(1, pressed && !gGuestShareSheetOpen);
     };
     mouse.mouseInput.rightButton.pressedChangedHandler =
         ^(GCControllerButtonInput *button, float value, BOOL pressed) {
         (void)button;
         (void)value;
-        sendMouseButton(2, pressed);
+        sendMouseButton(2, pressed && !gGuestShareSheetOpen);
     };
     mouse.mouseInput.middleButton.pressedChangedHandler =
         ^(GCControllerButtonInput *button, float value, BOOL pressed) {
         (void)button;
         (void)value;
-        sendMouseButton(4, pressed);
+        sendMouseButton(4, pressed && !gGuestShareSheetOpen);
     };
 }
 
@@ -4178,6 +4257,9 @@ static void VZWriteInstallationAttempt(NSString *attemptPath, NSString *state,
 - (void)finishVMAndShowLibraryWithError:(NSError *)error
 {
     setVMJetsamProtection(NO);
+    VZGuestShareStop();
+    if (gGuestShareSheetOpen)
+        [self dismissViewControllerAnimated:NO completion:nil];
     gSoftwareKeyboardRequested = NO;
     [gGamepadBridge detachFromVirtualMachine];
     pencilVsockReset();
@@ -4829,6 +4911,7 @@ static void configureDirectorySharing(id configuration,
     if (![shares isKindOfClass:NSArray.class] || shares.count == 0)
         return;
     NSMutableDictionary *directories = [NSMutableDictionary dictionary];
+    NSMutableArray *writable = [NSMutableArray array];
     for (NSDictionary *saved in shares) {
         NSString *path = saved[@"Path"];
         if (![path isKindOfClass:NSString.class] || !path.length)
@@ -4846,6 +4929,8 @@ static void configureDirectorySharing(id configuration,
             name = [NSString stringWithFormat:@"%@ %lu", baseName,
                     (unsigned long)suffix];
         directories[name] = directory;
+        if (![saved[@"ReadOnly"] boolValue])
+            [writable addObject:path];
     }
     if (!directories.count)
         return;
@@ -4860,6 +4945,9 @@ static void configureDirectorySharing(id configuration,
         return;
     setObj(device, "setShare:", share);
     setObj(configuration, "setDirectorySharingDevices:", @[device]);
+    // The macOS half is part of the Guest Tools.
+    if ([options[VZVirtualMacGuestToolsEnabledKey] boolValue])
+        VZGuestShareStart(writable);
     printf("[VirtualMac] configured directory shares count=%lu tag=%s names=%s\n",
            (unsigned long)directories.count, tag.UTF8String,
            directories.allKeys.description.UTF8String);
