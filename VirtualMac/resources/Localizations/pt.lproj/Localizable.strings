@@ -19,6 +19,7 @@
 "Always On" = "Sempre ativado";
 "Another usbmuxd service took control of the virtual DFU device before it entered RestoreOS. Uninstall usbmuxd from Sileo and try again." = "Outro serviço usbmuxd assumiu o controle do dispositivo DFU virtual antes que ele entrasse no RestoreOS. Desinstale o usbmuxd pelo Sileo e tente novamente.";
 "Another Virtual Mac Is Running" = "Outro Virtual Mac está em execução";
+"Apple Account Sign-In (Experimental)" = "Início de Sessão na Conta Apple (Experimental)";
 "Apple Pencil Pressure" = "Pressão do Apple Pencil";
 "Apple Pencil Pressure and Tilt" = "Pressão e inclinação do Apple Pencil";
 "Audio and Acceleration" = "Áudio e aceleração";

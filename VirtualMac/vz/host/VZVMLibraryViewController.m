@@ -42,6 +42,8 @@ static NSString * const VZKeyboardDeviceKey = @"KeyboardDevice";
 static NSString * const VZAudioOutputEnabledKey = @"AudioOutputEnabled";
 static NSString * const VZAudioInputEnabledKey = @"AudioInputEnabled";
 static NSString * const VZVideoToolboxEnabledKey = @"VideoToolboxEnabled";
+static NSString * const VZAppleAccountCompatibilityKey =
+    @"AppleAccountCompatibility";
 static NSString * const VZDisplayModeKey = @"DisplayMode";
 static NSString * const VZDisplayWidthKey = @"DisplayWidth";
 static NSString * const VZDisplayHeightKey = @"DisplayHeight";
@@ -366,6 +368,7 @@ NSDictionary *VZVMDefaultOptions(void)
         VZAudioOutputEnabledKey: @YES,
         VZAudioInputEnabledKey: @YES,
         VZVideoToolboxEnabledKey: @YES,
+        VZAppleAccountCompatibilityKey: @NO,
         VZDisplayModeKey: @"NativeRetina",
         VZDisplayWidthKey: @1920,
         VZDisplayHeightKey: @1080,
@@ -849,7 +852,7 @@ void VZRemovePaths(NSArray<NSString *> *paths)
                    isEqualToString:@"Custom"]
             ? 4 : 1;
     if (section == 5)
-        return 5;
+        return 6;
     return self.bundlePath && self.running ? 0 : 1;
 }
 
@@ -1022,11 +1025,13 @@ void VZRemovePaths(NSArray<NSString *> *paths)
         NSArray *names = @[VZL(@"Audio Output"), VZL(@"Microphone Input"),
                            VZL(@"Metal BC Support"),
                            VZL(@"OpenGL Acceleration"),
-                           VZL(@"Video Encoding and Decoding Acceleration")];
+                           VZL(@"Video Encoding and Decoding Acceleration"),
+                           VZL(@"Apple Account Sign-In (Experimental)")];
         NSArray *keys = @[VZAudioOutputEnabledKey, VZAudioInputEnabledKey,
                           VZMetalBCSupportEnabledKey,
                           VZOpenGLAccelerationEnabledKey,
-                          VZVideoToolboxEnabledKey];
+                          VZVideoToolboxEnabledKey,
+                          VZAppleAccountCompatibilityKey];
         cell.textLabel.text = names[indexPath.row];
         UISwitch *toggle = [[[UISwitch alloc] init] autorelease];
         BOOL guestTools = [self.options[VZVirtualMacGuestToolsEnabledKey]
@@ -1527,7 +1532,8 @@ void VZRemovePaths(NSArray<NSString *> *paths)
     NSArray *keys = @[VZAudioOutputEnabledKey, VZAudioInputEnabledKey,
                       VZMetalBCSupportEnabledKey,
                       VZOpenGLAccelerationEnabledKey,
-                      VZVideoToolboxEnabledKey];
+                      VZVideoToolboxEnabledKey,
+                      VZAppleAccountCompatibilityKey];
     if (sender.tag >= (NSInteger)keys.count)
         return;
     if (sender.tag == 3 && sender.on &&

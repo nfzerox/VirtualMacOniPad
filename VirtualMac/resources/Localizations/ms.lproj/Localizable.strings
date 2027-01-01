@@ -19,6 +19,7 @@
 "Always On" = "Sentiasa Aktif";
 "Another usbmuxd service took control of the virtual DFU device before it entered RestoreOS. Uninstall usbmuxd from Sileo and try again." = "Perkhidmatan usbmuxd lain mengambil alih peranti DFU maya sebelum memasuki RestoreOS. Padam pemasangan usbmuxd dari Sileo, kemudian cuba lagi.";
 "Another Virtual Mac Is Running" = "Mac maya Lain Sedang Berjalan";
+"Apple Account Sign-In (Experimental)" = "Daftar Masuk Akaun Apple (Percubaan)";
 "Apple Pencil Pressure" = "Tekanan Apple Pencil";
 "Apple Pencil Pressure and Tilt" = "Tekanan dan Kecondongan Apple Pencil";
 "Audio and Acceleration" = "Audio dan Akselerasi";

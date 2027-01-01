@@ -5301,6 +5301,9 @@ static void startVirtualMachineWorker(UIView *container, id delegate,
     BOOL openGLAcceleration = guestToolsEnabled &&
         [options[VZOpenGLAccelerationEnabledKey] boolValue];
     setenv("VZ_GUEST_RUNTIME_POLICY", openGLAcceleration ? "1" : "0", 1);
+    // Experimental; off unless this VM's option is on (guest_vmm_flag.inc).
+    setenv("VZ_GUEST_ACCOUNT_COMPAT",
+           [options[@"AppleAccountCompatibility"] boolValue] ? "1" : "0", 1);
     fprintf(stderr, "[GuestTools] VM option enabled=%d OpenGL=%d BC=%d pencil=%d\n",
             guestToolsEnabled,
             openGLAcceleration, metalBCSupport,
