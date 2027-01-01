@@ -117,6 +117,7 @@
 "General" = "Γενικά";
 "Get Help" = "Βοήθεια";
 "Height" = "Ύψος";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Αν έχετε συνδεθεί σε Λογαριασμό Apple στο macOS, εκκινήστε πρώτα αυτό το Εικονικό Mac και αποσυνδεθείτε. Διαφορετικά, θα παραμείνει στη λίστα συσκευών του Λογαριασμού Apple σας μέχρι να το αφαιρέσετε από εκεί.";
 "Incomplete Installation" = "Ημιτελής εγκατάσταση";
 "Incomplete Installations" = "Ημιτελείς εγκαταστάσεις";
 "Input" = "Είσοδος";

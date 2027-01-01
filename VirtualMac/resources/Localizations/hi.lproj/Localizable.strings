@@ -117,6 +117,7 @@
 "General" = "सामान्य";
 "Get Help" = "सहायता पाएँ";
 "Height" = "ऊँचाई";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "अगर आपने macOS में Apple खाते में साइन इन किया है, तो पहले यह वर्चुअल Mac शुरू करें और साइन आउट करें। नहीं तो यह आपके Apple खाते की डिवाइस सूची में तब तक रहेगा, जब तक आप इसे वहाँ से नहीं हटाते।";
 "Incomplete Installation" = "अधूरा इंस्टॉलेशन";
 "Incomplete Installations" = "अधूरे इंस्टॉलेशन";
 "Input" = "इनपुट";

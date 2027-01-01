@@ -117,6 +117,7 @@
 "General" = "Geral";
 "Get Help" = "Obter ajuda";
 "Height" = "Altura";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Se você iniciou sessão em uma Conta Apple no macOS, primeiro inicie este Virtual Mac e finalize a sessão. Caso contrário, ele permanecerá na lista de dispositivos da sua Conta Apple até que você o remova de lá.";
 "Incomplete Installation" = "Instalação incompleta";
 "Incomplete Installations" = "Instalações incompletas";
 "Input" = "Entrada";

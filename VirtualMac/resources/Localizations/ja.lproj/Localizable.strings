@@ -117,6 +117,7 @@
 "General" = "一般";
 "Get Help" = "ヘルプを表示";
 "Height" = "高さ";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "macOSでApple Accountにサインインした場合は、先にこの仮想Macを起動してサインアウトしてください。サインアウトしないと、Apple Accountのデバイスリストから削除するまで表示され続けます。";
 "Incomplete Installation" = "未完了のインストール";
 "Incomplete Installations" = "未完了のインストール";
 "Input" = "入力";

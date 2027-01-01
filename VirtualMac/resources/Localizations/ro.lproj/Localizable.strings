@@ -117,6 +117,7 @@
 "General" = "Generali";
 "Get Help" = "Obțineți ajutor";
 "Height" = "Înălțime";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Dacă v-ați autentificat la un cont Apple în macOS, porniți mai întâi acest Mac virtual și deconectați-vă. Altfel, va rămâne în lista de dispozitive a contului dvs. Apple până când îl eliminați de acolo.";
 "Incomplete Installation" = "Instalare incompleta";
 "Incomplete Installations" = "Installazioni incomplete";
 "Input" = "Intrare";

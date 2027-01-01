@@ -44,6 +44,9 @@ static NSString * const VZAudioInputEnabledKey = @"AudioInputEnabled";
 static NSString * const VZVideoToolboxEnabledKey = @"VideoToolboxEnabled";
 static NSString * const VZAppleAccountCompatibilityKey =
     @"AppleAccountCompatibility";
+// Set once the option has been changed, so it outlives turning the option off.
+static NSString * const VZAppleAccountCompatibilityUsedKey =
+    @"AppleAccountCompatibilityUsed";
 static NSString * const VZDisplayModeKey = @"DisplayMode";
 static NSString * const VZDisplayWidthKey = @"DisplayWidth";
 static NSString * const VZDisplayHeightKey = @"DisplayHeight";
@@ -608,6 +611,41 @@ void VZRemovePaths(NSArray<NSString *> *paths)
     }
 }
 
+// Deleting a virtual Mac that is signed in leaves it in the Apple Account's
+// device list. Only macOS can sign out, and it isn't running here, so ask.
+static UIAlertController *VZDeleteConfirmation(NSString *name, NSString *path,
+                                               void (^start)(void),
+                                               void (^remove)(void))
+{
+    NSDictionary *options = VZVMOptionsForBundle(path);
+    BOOL mayBeSignedIn =
+        [options[VZAppleAccountCompatibilityKey] boolValue] ||
+        [options[VZAppleAccountCompatibilityUsedKey] boolValue];
+    NSString *message = [NSString stringWithFormat:
+        VZL(@"“%@” and all files stored in it will be permanently deleted."),
+        name];
+    if (mayBeSignedIn)
+        message = [NSString stringWithFormat:@"%@\n\n%@", message,
+            VZL(@"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there.")];
+    UIAlertController *alert = [UIAlertController
+        alertControllerWithTitle:VZL(@"Delete Virtual Mac?")
+        message:message preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Cancel")
+        style:UIAlertActionStyleCancel handler:nil]];
+    if (mayBeSignedIn && start)
+        [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Start")
+            style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            (void)action;
+            start();
+        }]];
+    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Delete")
+        style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+        (void)action;
+        remove();
+    }]];
+    return alert;
+}
+
 @interface VZVMConfigurationViewController : UITableViewController
     <UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate>
 @property(nonatomic, copy) NSString *bundlePath;
@@ -618,6 +656,7 @@ void VZRemovePaths(NSArray<NSString *> *paths)
 @property(nonatomic, copy) NSString *originalVMName;
 @property(nonatomic, copy) void (^completion)(NSDictionary *options);
 @property(nonatomic, copy) void (^deletion)(void);
+@property(nonatomic, copy) void (^start)(void);
 @property(nonatomic, assign) BOOL showsExperimentalInstallWarning;
 @property(nonatomic, assign) BOOL showsUnsupportedInstallWarning;
 @property(nonatomic, copy) NSString *experimentalMacOSName;
@@ -1273,17 +1312,10 @@ void VZRemovePaths(NSArray<NSString *> *paths)
     if (!self.bundlePath.length || self.running)
         return;
     NSString *name = self.vmName.length ? self.vmName : VZL(@"this Virtual Mac");
-    UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:VZL(@"Delete Virtual Mac?")
-                         message:[NSString stringWithFormat:
-                            VZL(@"“%@” and all files stored in it will be permanently deleted."),
-                            name]
-                  preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Cancel")
-        style:UIAlertActionStyleCancel handler:nil]];
-    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Delete")
-        style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
-        (void)action;
+    UIAlertController *alert = VZDeleteConfirmation(name, self.bundlePath, ^{
+        void (^start)(void) = [[self.start copy] autorelease];
+        [self dismissViewControllerAnimated:YES completion:start];
+    }, ^{
         NSString *path = [[self.bundlePath copy] autorelease];
         VZRemovePaths(@[path]);
         if ([[VZAppSettings.sharedSettings stringForKey:VZAutoBootVMPathKey]
@@ -1297,7 +1329,7 @@ void VZRemovePaths(NSArray<NSString *> *paths)
         [self dismissViewControllerAnimated:YES completion:^{
             if (deletion) deletion();
         }];
-    }]];
+    });
     [self presentViewController:alert animated:YES completion:nil];
 }
 
@@ -1543,6 +1575,8 @@ void VZRemovePaths(NSArray<NSString *> *paths)
         [self setGuestToolsSwitchOn:YES openGLOn:YES animated:YES];
     }
     self.options[keys[sender.tag]] = @(sender.on);
+    if (sender.tag == 5)
+        self.options[VZAppleAccountCompatibilityUsedKey] = @YES;
 }
 
 - (void)nativeTouchChanged:(UISwitch *)sender
@@ -1646,6 +1680,7 @@ void VZRemovePaths(NSArray<NSString *> *paths)
     [_originalVMName release];
     [_completion release];
     [_deletion release];
+    [_start release];
     [_experimentalMacOSName release];
     [_chooseDifferentVersionHandler release];
     [_experimentalWarningHeader release];
@@ -2286,17 +2321,10 @@ static const CGFloat VZLibraryHorizontalInset = 24.0;
 {
     if ([self isMachineActive:machine])
         return;
-    UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:VZL(@"Delete Virtual Mac?")
-        message:[NSString stringWithFormat:
-            VZL(@"“%@” and all files stored in it will be permanently deleted."),
-            machine[@"name"]]
-        preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Cancel")
-        style:UIAlertActionStyleCancel handler:nil]];
-    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"Delete")
-        style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
-        (void)action;
+    UIAlertController *alert = VZDeleteConfirmation(
+        machine[@"name"], machine[@"path"], ^{
+        [self startMachine:machine];
+    }, ^{
         VZRemovePaths(@[machine[@"path"]]);
         if ([[VZAppSettings.sharedSettings stringForKey:VZAutoBootVMPathKey]
                 isEqualToString:machine[@"path"]]) {
@@ -2306,7 +2334,7 @@ static const CGFloat VZLibraryHorizontalInset = 24.0;
                 forKey:VZAutoBootVMIdentifierKey];
         }
         [self reloadLibrary];
-    }]];
+    });
     [self presentViewController:alert animated:YES completion:nil];
 }
 
@@ -2328,6 +2356,7 @@ static const CGFloat VZLibraryHorizontalInset = 24.0;
     configuration.vmName = machine[@"name"];
     configuration.running = running;
     configuration.deletion = ^{ [self reloadLibrary]; };
+    configuration.start = ^{ [self startMachine:machine]; };
     [self presentConfiguration:configuration];
 }
 

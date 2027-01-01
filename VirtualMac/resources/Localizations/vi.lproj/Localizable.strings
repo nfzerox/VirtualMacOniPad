@@ -117,6 +117,7 @@
 "General" = "Cài đặt chung";
 "Get Help" = "Nhận trợ giúp";
 "Height" = "Chiều cao";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Nếu bạn đã đăng nhập Tài khoản Apple trong macOS, trước tiên hãy khởi động máy Mac ảo này và đăng xuất. Nếu không, máy sẽ vẫn nằm trong danh sách thiết bị của Tài khoản Apple cho đến khi bạn xóa máy tại đó.";
 "Incomplete Installation" = "Bản cài đặt chưa hoàn tất";
 "Incomplete Installations" = "Các bản cài đặt chưa hoàn tất";
 "Input" = "Đầu vào";
