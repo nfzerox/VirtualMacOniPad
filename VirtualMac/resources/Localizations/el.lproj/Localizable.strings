@@ -60,6 +60,7 @@
 "Could Not Save" = "Δεν ήταν δυνατή η αποθήκευση";
 "Could Not Start Installer" = "Δεν ήταν δυνατή η εκκίνηση του προγράμματος εγκατάστασης";
 "Couldn’t Export Diagnostics" = "Δεν ήταν δυνατή η εξαγωγή διαγνωστικών";
+"Couldn’t Receive File" = "Δεν ήταν δυνατή η λήψη του αρχείου";
 "Create Github Issue" = "Δημιουργία ζητήματος στο Github";
 "Create Virtual Mac" = "Δημιουργία Εικονικού Mac";
 "Custom" = "Προσαρμοσμένο";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Η Προσαρμογή στο παράθυρο εμφανίζει ολόκληρη την οθόνη. Η Κάλυψη παραθύρου περικόπτει τις άκρες όταν το παράθυρο έχει διαφορετικό σχήμα.";
 "Fix External Display Scroll Direction" = "Διόρθωση κατεύθυνσης κύλισης σε εξωτερική οθόνη";
 "Fix Keyboard Crash" = "Διόρθωση σφάλματος πληκτρολογίου";
+"Fix Stuck AirDrop Alerts" = "Διόρθωση κολλημένων ειδοποιήσεων AirDrop";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "Η επιλογή «Διόρθωση κολλημένων ειδοποιήσεων AirDrop» αποτρέπει μια αποτυχημένη μεταφορά από το να εμποδίζει τις επόμενες, ακόμη και όταν το Virtual Mac δεν είναι ανοιχτό.";
 "Fix with Coding Agent" = "Διόρθωση με βοηθό προγραμματισμού";
 "Force Shut Down" = "Εξαναγκασμένος τερματισμός";
 "Force Shut Down Virtual Mac?" = "Εξαναγκασμένος τερματισμός Εικονικού Mac;";
@@ -195,6 +198,7 @@
 "Read & Write" = "Ανάγνωση και εγγραφή";
 "Read Only" = "Μόνο ανάγνωση";
 "Reading restore image…" = "Ανάγνωση ειδώλου επαναφοράς…";
+"Received with iPad AirDrop" = "Λήφθηκε με το AirDrop του iPad";
 "Recommended macOS Release" = "Προτεινόμενη έκδοση macOS";
 "Record the Problem" = "Εγγραφή του προβλήματος";
 "Record the Problem Again" = "Καταγράψτε ξανά το πρόβλημα";
@@ -211,6 +215,7 @@
 "Save" = "Αποθήκευση";
 "Save a ZIP file containing logs and crash reports." = "Αποθηκεύστε ένα αρχείο ZIP που περιέχει αρχεία καταγραφής και αναφορές κατάρρευσης.";
 "Save Diagnostics to Files" = "Αποθήκευση διαγνωστικών στα Αρχεία";
+"Saved for Your Virtual Mac" = "Αποθηκεύτηκε για το εικονικό Mac σας";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Η εγγραφή οθόνης ξεκίνησε αφού παρουσιάστηκε το πρόβλημα, επομένως δεν κατέγραψε τι συνέβη.\n\nΣυνεχίστε την εγγραφή και επαναλάβετε τα βήματα που προκάλεσαν το πρόβλημα. Όταν εμφανιστεί ξανά αυτή η αναφορά, αποθηκεύστε τα διαγνωστικά και επισυνάψτε στο ζήτημά σας στο Github τόσο την εγγραφή οθόνης όσο και το διαγνωστικό αρχείο ZIP.";
 "Scroll with Two Fingers" = "Κύλιση με δύο δάχτυλα";
 "Scrolling Speed" = "Ταχύτητα κύλισης";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Μπορείτε να εκχωρήσετε από %llu έως %llu πυρήνες επεξεργαστή σε αυτό το εικονικό Mac, με προτεινόμενη τιμή τους %lu πυρήνες.\n\nΗ εκχώρηση του μέγιστου αριθμού πυρήνων επεξεργαστή δεν εγγυάται καλύτερη απόδοση στο Virtual Mac, καθώς το iPadOS χρειάζεται επίσης επεξεργαστική ισχύ για τον συντονισμό εργασιών του συστήματος.";
 "Your changes to this Virtual Mac will not be saved." = "Οι αλλαγές σας σε αυτό το Εικονικό Mac δεν θα αποθηκευτούν.";
 "“%@” and all files stored in it will be permanently deleted." = "Το «%@» και όλα τα αρχεία που είναι αποθηκευμένα σε αυτό θα διαγραφούν οριστικά.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "Το «%@» θα βρίσκεται στις Λήψεις την επόμενη φορά που θα εκκινήσετε ένα εικονικό Mac με ενεργοποιημένα τα εργαλεία επισκέπτη.";

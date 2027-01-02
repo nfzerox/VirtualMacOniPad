@@ -2,6 +2,8 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 
+#import "VZAirDropAlert.h"
+
 #include <dlfcn.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -38,10 +40,11 @@ static BOOL VZSettingEnabled(NSString *key)
     if ([value isKindOfClass:NSNumber.class] ||
         [value isKindOfClass:NSString.class])
         return [value boolValue];
-    // Match the app's defaults exactly. Shortcut capture is the only
-    // SpringBoard behavior enabled until the user opts in; edge and
-    // multitasking gesture suppression remain off.
-    return [key isEqualToString:@"KeyboardShortcutCapture"];
+    // Match the app's defaults exactly. Shortcut capture and the AirDrop alert
+    // fix are the only SpringBoard behaviors enabled until the user opts in;
+    // edge and multitasking gesture suppression remain off.
+    return [key isEqualToString:@"KeyboardShortcutCapture"] ||
+        [key isEqualToString:@"AirDropAlertFix"];
 }
 
 static void VZReloadSettings(void)
@@ -70,6 +73,11 @@ enum {
 };
 
 typedef int64_t (*VZIOHIDEventGetIntegerValue)(CFTypeRef, uint32_t);
+
+static BOOL VZAirDropAlertFixEnabled(void)
+{
+    return VZSettingEnabled(@"AirDropAlertFix");
+}
 
 static void Log(const char *message)
 {
@@ -474,6 +482,13 @@ static void VZInstallKeyboardPassthrough(void)
         CFNotificationCenterGetDarwinNotifyCenter(), NULL,
         VZSettingsChanged, CFSTR("com.mac.virtual.settings-changed"),
         NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    // The extension normally answers within a second of the file arriving.
+    if (VZInstallAirDropAlertFix(
+            objc_getClass("_SBSUICFUserNotificationContentHostViewController"),
+            5.0, VZAirDropAlertFixEnabled, Log))
+        Log("installed stuck AirDrop alert fix");
+    else
+        Log("AirDrop alert content host unavailable");
     Class springBoard = objc_getClass("SpringBoard");
     VZScheduleOneShotOpen();
     Method method = class_getInstanceMethod(

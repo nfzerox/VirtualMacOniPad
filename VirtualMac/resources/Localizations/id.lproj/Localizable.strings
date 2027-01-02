@@ -60,6 +60,7 @@
 "Could Not Save" = "Tidak Dapat Menyimpan";
 "Could Not Start Installer" = "Penginstal Tidak Dapat Dimulai";
 "Couldn’t Export Diagnostics" = "Tidak Dapat Mengekspor Diagnostik";
+"Couldn’t Receive File" = "Tidak Dapat Menerima File";
 "Create Github Issue" = "Buat laporan di Github";
 "Create Virtual Mac" = "Buat Mac Virtual";
 "Custom" = "Khusus";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Pas di Jendela menampilkan seluruh layar. Penuhi Jendela memangkas tepi saat bentuk jendela berbeda.";
 "Fix External Display Scroll Direction" = "Perbaiki arah gulir layar eksternal";
 "Fix Keyboard Crash" = "Perbaiki crash keyboard";
+"Fix Stuck AirDrop Alerts" = "Perbaiki Peringatan AirDrop yang Macet";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Perbaiki Peringatan AirDrop yang Macet” mencegah transfer yang gagal memblokir transfer berikutnya, bahkan saat Virtual Mac tidak dibuka.";
 "Fix with Coding Agent" = "Perbaiki dengan agen pemrograman";
 "Force Shut Down" = "Paksa Matikan";
 "Force Shut Down Virtual Mac?" = "Paksa Matikan Virtual Mac?";
@@ -195,6 +198,7 @@
 "Read & Write" = "Baca & Tulis";
 "Read Only" = "Hanya Baca";
 "Reading restore image…" = "Membaca citra pemulihan…";
+"Received with iPad AirDrop" = "Diterima dengan AirDrop iPad";
 "Recommended macOS Release" = "Rilis macOS yang Direkomendasikan";
 "Record the Problem" = "Rekam Masalah";
 "Record the Problem Again" = "Rekam Masalah Lagi";
@@ -211,6 +215,7 @@
 "Save" = "Simpan";
 "Save a ZIP file containing logs and crash reports." = "Simpan file ZIP yang berisi log dan laporan crash.";
 "Save Diagnostics to Files" = "Simpan Diagnostik ke File";
+"Saved for Your Virtual Mac" = "Disimpan untuk Mac Virtual Anda";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Perekaman layar dimulai setelah masalah terjadi, sehingga tidak merekam kejadian tersebut.\n\nTeruskan perekaman, lalu ulangi langkah yang menyebabkan masalah. Saat laporan ini muncul lagi, simpan diagnostik dan lampirkan rekaman layar serta ZIP diagnostik ke laporan Github Anda.";
 "Scroll with Two Fingers" = "Pengguliran Sentuh Dua Jari";
 "Scrolling Speed" = "Kecepatan Gulir";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Anda dapat mengalokasikan antara %llu dan %llu inti prosesor ke Mac virtual ini, dengan rekomendasi %lu inti.\n\nMengalokasikan jumlah maksimum inti prosesor tidak menjamin peningkatan kinerja di Virtual Mac karena iPadOS juga memerlukan daya pemrosesan untuk mengoordinasikan tugas sistem.";
 "Your changes to this Virtual Mac will not be saved." = "Perubahan Anda pada Virtual Mac ini tidak akan disimpan.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” dan semua file yang tersimpan di dalamnya akan dihapus permanen.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” akan ada di Unduhan saat Anda memulai Mac virtual berikutnya dengan Alat Tamu diaktifkan.";

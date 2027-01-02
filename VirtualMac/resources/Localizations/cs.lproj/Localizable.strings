@@ -60,6 +60,7 @@
 "Could Not Save" = "Nepodařilo se uložit";
 "Could Not Start Installer" = "Instalátor se nepodařilo spustit";
 "Couldn’t Export Diagnostics" = "Diagnostiku se nepodařilo exportovat";
+"Couldn’t Receive File" = "Soubor se nepodařilo přijmout";
 "Create Github Issue" = "Vytvořit problém na Githubu";
 "Create Virtual Mac" = "Vytvořit Virtuální Mac";
 "Custom" = "Vlastní";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Přizpůsobit oknu zobrazí celý displej. Vyplnit okno ořízne okraje, pokud má okno jiný tvar.";
 "Fix External Display Scroll Direction" = "Opravit směr posouvání na externím displeji";
 "Fix Keyboard Crash" = "Opravit pád klávesnice";
+"Fix Stuck AirDrop Alerts" = "Opravit zaseknutá upozornění AirDropu";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "Opravit zaseknutá upozornění AirDropu zabrání tomu, aby neúspěšný přenos blokoval další, i když Virtual Mac není otevřený.";
 "Fix with Coding Agent" = "Oprava pomocí programovacího agenta";
 "Force Shut Down" = "Vynutit vypnutí";
 "Force Shut Down Virtual Mac?" = "Vynutit vypnutí virtuálního Macu?";
@@ -195,6 +198,7 @@
 "Read & Write" = "Čtení a zápis";
 "Read Only" = "Jen pro čtení";
 "Reading restore image…" = "Načítání obrazu pro obnovení…";
+"Received with iPad AirDrop" = "Přijato přes AirDrop iPadu";
 "Recommended macOS Release" = "Doporučené vydání macOS";
 "Record the Problem" = "Zaznamenat problém";
 "Record the Problem Again" = "Zaznamenejte problém znovu";
@@ -211,6 +215,7 @@
 "Save" = "Uložit";
 "Save a ZIP file containing logs and crash reports." = "Uložte soubor ZIP obsahující protokoly a zprávy o pádech.";
 "Save Diagnostics to Files" = "Uložit diagnostiku do Souborů";
+"Saved for Your Virtual Mac" = "Uloženo pro váš virtuální Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Záznam obrazovky začal až po výskytu problému, takže nezachytil, co se stalo.\n\nPokračujte v nahrávání a zopakujte kroky, které problém způsobily. Až se toto hlášení zobrazí znovu, uložte diagnostiku a k problému na Githubu přiložte záznam obrazovky i diagnostický ZIP.";
 "Scroll with Two Fingers" = "Dotykové rolování dvěma prsty";
 "Scrolling Speed" = "Rychlost posouvání";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Tomuto virtuálnímu Macu můžete přidělit %llu až %llu procesorových jader; doporučena jsou %lu jádra.\n\nPřidělení maximálního počtu procesorových jader nezaručuje vyšší výkon virtuálního Macu, protože iPadOS také potřebuje výpočetní výkon ke koordinaci systémových úloh.";
 "Your changes to this Virtual Mac will not be saved." = "Změny tohoto virtuálního Macu nebudou uloženy.";
 "“%@” and all files stored in it will be permanently deleted." = "„%@“ a všechny soubory v něm budou trvale smazány.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "„%@“ najdete ve složce Stahování, až příště spustíte virtuální Mac se zapnutými nástroji hosta.";

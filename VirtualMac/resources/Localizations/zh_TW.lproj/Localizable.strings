@@ -60,6 +60,7 @@
 "Could Not Save" = "無法儲存";
 "Could Not Start Installer" = "無法啟動安裝程式";
 "Couldn’t Export Diagnostics" = "無法匯出診斷資訊";
+"Couldn’t Receive File" = "無法接收檔案";
 "Create Github Issue" = "建立Github問題";
 "Create Virtual Mac" = "建立虛擬Mac";
 "Custom" = "自定義";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "“適應視窗”會顯示完整畫面。“填滿視窗”會在視窗形狀不同時裁剪畫面邊緣。";
 "Fix External Display Scroll Direction" = "修正外接顯示器捲動方向";
 "Fix Keyboard Crash" = "修正鍵盤當機";
+"Fix Stuck AirDrop Alerts" = "修正卡住的 AirDrop 提示";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "「修正卡住的 AirDrop 提示」可防止失敗的傳輸阻礙之後的傳輸，即使 Virtual Mac 未開啟也有效。";
 "Fix with Coding Agent" = "使用程式設計代理修正";
 "Force Shut Down" = "強制關機";
 "Force Shut Down Virtual Mac?" = "要強制關閉虛擬Mac嗎？";
@@ -195,6 +198,7 @@
 "Read & Write" = "讀與寫";
 "Read Only" = "只讀";
 "Reading restore image…" = "正在讀取恢復映象…";
+"Received with iPad AirDrop" = "已透過 iPad 的 AirDrop 接收";
 "Recommended macOS Release" = "建議的macOS版本";
 "Record the Problem" = "錄影記錄問題";
 "Record the Problem Again" = "重新錄影問題";
@@ -211,6 +215,7 @@
 "Save" = "儲存";
 "Save a ZIP file containing logs and crash reports." = "儲存包含記錄和當機報告的ZIP檔案。";
 "Save Diagnostics to Files" = "將診斷資訊儲存到「檔案」";
+"Saved for Your Virtual Mac" = "已為虛擬 Mac 儲存";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "螢幕錄影在問題發生後才開始，因此沒有錄下當時的情況。\n\n請繼續錄影，然後重複導致問題的步驟。此報告再次出現時，請儲存診斷，並將螢幕錄影和診斷ZIP都附加到Github問題中。";
 "Scroll with Two Fingers" = "兩指觸控捲動";
 "Scrolling Speed" = "捲動速度";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "你可以為此虛擬Mac分配%llu至%llu個處理器核心，建議分配%lu個。\n\n將處理器核心數設為上限並不一定能提升虛擬Mac的效能，因為iPadOS也需要處理器資源來處理系統作業。";
 "Your changes to this Virtual Mac will not be saved." = "你對此虛擬Mac所做的更改不會被儲存。";
 "“%@” and all files stored in it will be permanently deleted." = "“%@”及其中儲存的所有檔案將被永久刪除。";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "下次啟動已開啟 增強工具 的虛擬 Mac 時，「%@」會出現在「下載項目」中。";

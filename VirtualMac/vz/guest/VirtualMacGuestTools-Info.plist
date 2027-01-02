@@ -25,6 +25,12 @@
     <string>12.0</string>
     <key>LSUIElement</key>
     <true/>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Files you receive with the iPad’s AirDrop are saved to Downloads.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Files you receive with the iPad’s AirDrop are saved to Downloads.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Files you receive with the iPad’s AirDrop are saved to Downloads.</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>Virtual Mac Guest Tools manages acceleration and input integration.</string>
 </dict>

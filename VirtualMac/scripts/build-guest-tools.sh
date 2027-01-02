@@ -41,7 +41,9 @@ plutil -replace CFBundleShortVersionString -string \
 for architecture in arm64 x86_64; do
     xcrun --sdk macosx clang -arch "$architecture" -fblocks \
         -mmacosx-version-min=12.0 -framework AppKit \
+        -framework UserNotifications \
         "$VZ_REPO_ROOT/vz/guest/VirtualMacGuestToolsApp.m" \
+        "$VZ_REPO_ROOT/vz/guest/VMAirDropInbox.m" \
         -o "$OUT/VirtualMacGuestTools.$architecture"
 done
 xcrun lipo -create "$OUT/VirtualMacGuestTools.arm64" \
@@ -71,7 +73,14 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$ICONSET" -o "$RESOURCES/VirtualMac.icns"
 
+# Share menu extension ("Send with iPad AirDrop"). Sign it before the app.
+mkdir -p "$CONTENTS/PlugIns"
+OUT="$CONTENTS/PlugIns" ICON="$RESOURCES/VirtualMac.icns" \
+    "$VZ_REPO_ROOT/vz/guest/share/build.sh"
+
+xattr -cr "$APP"
 codesign --force --sign - "$APP"
+codesign --verify --strict --deep "$APP"
 
 cp "$OPENGL_OUT/OpenGLPVGCompat.dylib" "$OUT/OpenGLPVGCompat.dylib"
 cp "$GAMEPAD_RECEIVER" "$OUT/VirtualMacGamepadReceiver"

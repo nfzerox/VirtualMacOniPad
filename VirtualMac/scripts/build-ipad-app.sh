@@ -39,6 +39,8 @@ need_file "$VZ_REPO_ROOT/vz/host/VZProgressViewController.m"
 need_file "$VZ_REPO_ROOT/vz/host/VZSettingsViewController.m"
 need_file "$VZ_REPO_ROOT/vz/host/VZTrackpadScrollBridge.m"
 need_file "$VZ_REPO_ROOT/vz/host/VZGuestTools.m"
+need_file "$VZ_REPO_ROOT/vz/host/VZGuestShare.m"
+need_file "$VZ_REPO_ROOT/vz/host/VZGuestInbox.m"
 need_file "$VZ_REPO_ROOT/vz/host/VZGuestRuntimePolicy.m"
 need_file "$VZ_REPO_ROOT/vz/host/VZVMLibraryViewController.m"
 need_file "$VZ_REPO_ROOT/vz/host/VirtualMacApp.m"
@@ -121,6 +123,8 @@ xcrun --sdk iphoneos clang \
     "$VZ_REPO_ROOT/vz/host/VZRestoreCatalog.m" \
     "$VZ_REPO_ROOT/vz/host/VZSupport.m" \
     "$VZ_REPO_ROOT/vz/host/VZGuestTools.m" \
+    "$VZ_REPO_ROOT/vz/host/VZGuestShare.m" \
+    "$VZ_REPO_ROOT/vz/host/VZGuestInbox.m" \
     "$VZ_REPO_ROOT/vz/host/VZGuestRuntimePolicy.m" \
     "$VZ_REPO_ROOT/vz/host/VZNewVMViewController.m" \
     "$VZ_REPO_ROOT/vz/host/VZProgressViewController.m" \

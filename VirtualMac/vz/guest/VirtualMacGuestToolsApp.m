@@ -1,4 +1,5 @@
 #import <AppKit/AppKit.h>
+#import "VMAirDropInbox.h"
 #import <dlfcn.h>
 
 static NSString * const VMOpenGLKey = @"OpenGLAcceleration";
@@ -334,6 +335,7 @@ static NSString *VML(NSString *key)
     self.statusItem.menu = menu;
     [self updateMenu];
     [self publishReady];
+    VMAirDropInboxStart();
 }
 
 @end

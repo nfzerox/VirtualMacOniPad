@@ -60,6 +60,7 @@
 "Could Not Save" = "Không thể lưu";
 "Could Not Start Installer" = "Không thể khởi động trình cài đặt";
 "Couldn’t Export Diagnostics" = "Không thể xuất dữ liệu chẩn đoán";
+"Couldn’t Receive File" = "Không thể nhận tệp";
 "Create Github Issue" = "Tạo báo cáo trên Github";
 "Create Virtual Mac" = "Tạo Máy Mac ảo";
 "Custom" = "Tùy chỉnh";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Vừa cửa sổ hiển thị toàn bộ màn hình. Lấp đầy cửa sổ cắt bớt các cạnh khi cửa sổ có hình dạng khác.";
 "Fix External Display Scroll Direction" = "Khắc phục hướng cuộn trên màn hình ngoài";
 "Fix Keyboard Crash" = "Khắc phục lỗi bàn phím";
+"Fix Stuck AirDrop Alerts" = "Khắc phục cảnh báo AirDrop bị kẹt";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Khắc phục cảnh báo AirDrop bị kẹt” ngăn một lần truyền không thành công chặn các lần truyền sau, ngay cả khi Virtual Mac không mở.";
 "Fix with Coding Agent" = "Khắc phục bằng tác nhân lập trình";
 "Force Shut Down" = "Buộc tắt";
 "Force Shut Down Virtual Mac?" = "Buộc tắt máy Mac ảo?";
@@ -195,6 +198,7 @@
 "Read & Write" = "Đọc và ghi";
 "Read Only" = "Chỉ đọc";
 "Reading restore image…" = "Đang đọc ảnh khôi phục…";
+"Received with iPad AirDrop" = "Đã nhận bằng AirDrop của iPad";
 "Recommended macOS Release" = "Bản phát hành macOS được đề xuất";
 "Record the Problem" = "Ghi lại sự cố";
 "Record the Problem Again" = "Ghi lại sự cố";
@@ -211,6 +215,7 @@
 "Save" = "Lưu";
 "Save a ZIP file containing logs and crash reports." = "Lưu tệp ZIP chứa nhật ký và báo cáo sự cố.";
 "Save Diagnostics to Files" = "Lưu chẩn đoán vào Tệp";
+"Saved for Your Virtual Mac" = "Đã lưu cho máy Mac ảo của bạn";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Tính năng ghi màn hình bắt đầu sau khi sự cố xảy ra nên không ghi lại được diễn biến.\n\nHãy tiếp tục ghi rồi lặp lại các bước gây ra sự cố. Khi báo cáo này xuất hiện lại, hãy lưu dữ liệu chẩn đoán và đính kèm cả bản ghi màn hình lẫn tệp ZIP chẩn đoán vào báo cáo trên Github.";
 "Scroll with Two Fingers" = "Cuộn cảm ứng bằng hai ngón tay";
 "Scrolling Speed" = "Tốc độ cuộn";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Bạn có thể phân bổ từ %llu đến %llu lõi bộ xử lý cho máy Mac ảo này; mức khuyến nghị là %lu lõi.\n\nPhân bổ số lõi bộ xử lý tối đa không đảm bảo cải thiện hiệu năng trong Virtual Mac vì iPadOS cũng cần năng lực xử lý để điều phối các tác vụ hệ thống.";
 "Your changes to this Virtual Mac will not be saved." = "Các thay đổi của bạn đối với máy Mac ảo này sẽ không được lưu.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” và tất cả tệp được lưu trong đó sẽ bị xóa vĩnh viễn.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” sẽ có trong Tải về vào lần tới bạn khởi động máy Mac ảo có bật công cụ máy khách.";

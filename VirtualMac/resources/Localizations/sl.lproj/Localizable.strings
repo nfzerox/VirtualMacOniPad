@@ -60,6 +60,7 @@
 "Could Not Save" = "Ni bilo mogoče shraniti";
 "Could Not Start Installer" = "Namestitvenega programa ni bilo mogoče zagnati";
 "Couldn’t Export Diagnostics" = "Diagnostike ni bilo mogoče izvoziti";
+"Couldn’t Receive File" = "Datoteke ni bilo mogoče prejeti";
 "Create Github Issue" = "Ustvari prijavo na Githubu";
 "Create Virtual Mac" = "Ustvari navidezni Mac";
 "Custom" = "Po meri";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Prilagodi oknu prikaže ves zaslon. Zapolni okno obreže robove, kadar ima okno drugačno obliko.";
 "Fix External Display Scroll Direction" = "Odpravi smer drsenja na zunanjem zaslonu";
 "Fix Keyboard Crash" = "Odpravi sesutje tipkovnice";
+"Fix Stuck AirDrop Alerts" = "Odpravi zataknjena opozorila AirDrop";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "»Odpravi zataknjena opozorila AirDrop« prepreči, da bi neuspel prenos blokiral naslednje, tudi ko Virtual Mac ni odprt.";
 "Fix with Coding Agent" = "Odpravi s programskim agentom";
 "Force Shut Down" = "Vsili zaustavitev";
 "Force Shut Down Virtual Mac?" = "Želite prisilno zaustaviti Virtual Mac?";
@@ -195,6 +198,7 @@
 "Read & Write" = "Branje in pisanje";
 "Read Only" = "Samo za branje";
 "Reading restore image…" = "Branje obnovitvene slike…";
+"Received with iPad AirDrop" = "Prejeto z AirDropom iPada";
 "Recommended macOS Release" = "Priporočena izdaja macOS";
 "Record the Problem" = "Posnemi težavo";
 "Record the Problem Again" = "Znova posnemite težavo";
@@ -211,6 +215,7 @@
 "Save" = "Shrani";
 "Save a ZIP file containing logs and crash reports." = "Shranite datoteko ZIP z dnevniki in poročili o zrušitvah.";
 "Save Diagnostics to Files" = "Shrani diagnostiko v Datoteke";
+"Saved for Your Virtual Mac" = "Shranjeno za vaš navidezni Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Snemanje zaslona se je začelo po pojavu težave, zato ni zajelo dogajanja.\n\nNadaljujte snemanje in ponovite korake, ki so povzročili težavo. Ko se to poročilo znova prikaže, shranite diagnostiko ter prijavi na Githubu priložite posnetek zaslona in diagnostično datoteko ZIP.";
 "Scroll with Two Fingers" = "Drsenje z dotikom dveh prstov";
 "Scrolling Speed" = "Hitrost drsenja";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Temu navideznemu Macu lahko dodelite od %llu do %llu procesorskih jeder; priporočeno število je %lu.\n\nDodelitev največjega števila procesorskih jeder ne zagotavlja boljše zmogljivosti v aplikaciji Virtual Mac, saj tudi iPadOS potrebuje procesorsko moč za usklajevanje sistemskih opravil.";
 "Your changes to this Virtual Mac will not be saved." = "Vaše spremembe tega Virtual Maca ne bodo shranjene.";
 "“%@” and all files stored in it will be permanently deleted." = "»%@« in vse datoteke v njem bodo trajno izbrisani.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "»%@« bo v Prenosih, ko naslednjič zaženete navidezni Mac z vklopljenimi orodji za gosta.";

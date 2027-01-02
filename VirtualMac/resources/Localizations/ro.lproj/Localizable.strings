@@ -60,6 +60,7 @@
 "Could Not Save" = "Nu s-a putut salva";
 "Could Not Start Installer" = "Programul de instalare nu a putut fi pornit";
 "Couldn’t Export Diagnostics" = "Nu s-au putut exporta datele de diagnosticare";
+"Couldn’t Receive File" = "Fișierul nu a putut fi primit";
 "Create Github Issue" = "Creați o sesizare pe Github";
 "Create Virtual Mac" = "Creați un Mac virtual";
 "Custom" = "Personalizzata";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Potrivire în fereastră afișează întregul ecran. Umplere fereastră decupează marginile când fereastra are altă formă.";
 "Fix External Display Scroll Direction" = "Remediați direcția derulării pe ecranul extern";
 "Fix Keyboard Crash" = "Remediați blocarea tastaturii";
+"Fix Stuck AirDrop Alerts" = "Remediați alertele AirDrop blocate";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "„Remediați alertele AirDrop blocate” împiedică un transfer eșuat să le blocheze pe următoarele, chiar și când Virtual Mac nu este deschis.";
 "Fix with Coding Agent" = "Remediați cu un agent de programare";
 "Force Shut Down" = "Forțați oprirea";
 "Force Shut Down Virtual Mac?" = "Forzare lo oprire di Mac virtual?";
@@ -195,6 +198,7 @@
 "Read & Write" = "Citire și scriere";
 "Read Only" = "Doar citire";
 "Reading restore image…" = "Se citește imaginea de restaurare…";
+"Received with iPad AirDrop" = "Primit prin AirDrop pe iPad";
 "Recommended macOS Release" = "Versiunea macOS recomandată";
 "Record the Problem" = "Înregistrați problema";
 "Record the Problem Again" = "Înregistrați din nou problema";
@@ -211,6 +215,7 @@
 "Save" = "Salvează";
 "Save a ZIP file containing logs and crash reports." = "Salvați un fișier ZIP care conține jurnale și rapoarte de blocare.";
 "Save Diagnostics to Files" = "Salvați diagnosticele în Fișiere";
+"Saved for Your Virtual Mac" = "Salvat pentru Mac-ul virtual";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Înregistrarea ecranului a început după apariția problemei, deci nu a surprins ce s-a întâmplat.\n\nContinuați înregistrarea și repetați pașii care au provocat problema. Când acest raport apare din nou, salvați diagnosticele și atașați atât înregistrarea ecranului, cât și arhiva ZIP de diagnostic la sesizarea de pe Github.";
 "Scroll with Two Fingers" = "Derulare la atingere cu două degete";
 "Scrolling Speed" = "Viteza derulării";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Puteți aloca între %llu și %llu nuclee de procesor acestui Mac virtual; se recomandă %lu nuclee.\n\nAlocarea numărului maxim de nuclee de procesor nu garantează performanțe mai bune în Virtual Mac, deoarece iPadOS are nevoie și de putere de procesare pentru a coordona sarcinile de sistem.";
 "Your changes to this Virtual Mac will not be saved." = "Modificările aduse acestui Mac virtual nu vor fi salvate.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” e tutti i file contenuti vor fi șterse definitiv.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "„%@” va fi în Descărcări data viitoare când porniți un Mac virtual cu instrumentele pentru oaspeți activate.";

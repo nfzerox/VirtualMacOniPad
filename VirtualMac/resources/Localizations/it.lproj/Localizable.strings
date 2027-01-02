@@ -60,6 +60,7 @@
 "Could Not Save" = "Impossibile salvare";
 "Could Not Start Installer" = "Impossibile avviare il programma di installazione";
 "Couldn’t Export Diagnostics" = "Impossibile esportare la diagnostica";
+"Couldn’t Receive File" = "Impossibile ricevere il file";
 "Create Github Issue" = "Crea una segnalazione su Github";
 "Create Virtual Mac" = "Crea un Mac virtuale";
 "Custom" = "Personalizzata";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Adatta alla finestra mostra l’intero schermo. Riempi finestra ne ritaglia i bordi quando la finestra ha una forma diversa.";
 "Fix External Display Scroll Direction" = "Correggi la direzione di scorrimento sullo schermo esterno";
 "Fix Keyboard Crash" = "Correggi l’arresto anomalo della tastiera";
+"Fix Stuck AirDrop Alerts" = "Correggi gli avvisi AirDrop bloccati";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Correggi gli avvisi AirDrop bloccati” impedisce che un trasferimento non riuscito blocchi i successivi, anche quando Virtual Mac non è aperto.";
 "Fix with Coding Agent" = "Risolvi con un agente di programmazione";
 "Force Shut Down" = "Forza spegnimento";
 "Force Shut Down Virtual Mac?" = "Forzare lo spegnimento di Virtual Mac?";
@@ -195,6 +198,7 @@
 "Read & Write" = "Lettura e scrittura";
 "Read Only" = "Sola Lettura";
 "Reading restore image…" = "Lettura dell’immagine di ripristino…";
+"Received with iPad AirDrop" = "Ricevuto con AirDrop di iPad";
 "Recommended macOS Release" = "Versione di macOS consigliata";
 "Record the Problem" = "Registra il problema";
 "Record the Problem Again" = "Registra di nuovo il problema";
@@ -211,6 +215,7 @@
 "Save" = "Salva";
 "Save a ZIP file containing logs and crash reports." = "Salva un file ZIP contenente registri e resoconti degli arresti anomali.";
 "Save Diagnostics to Files" = "Salva la diagnostica in File";
+"Saved for Your Virtual Mac" = "Salvato per il tuo Mac virtuale";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "La registrazione dello schermo è iniziata dopo il problema, quindi non ha acquisito ciò che è accaduto.\n\nContinua a registrare e ripeti i passaggi che hanno causato il problema. Quando questo resoconto riappare, salva la diagnostica e allega sia la registrazione dello schermo sia il file ZIP della diagnostica alla segnalazione su Github.";
 "Scroll with Two Fingers" = "Scorrimento tramite tocco con due dita";
 "Scrolling Speed" = "Velocità di scorrimento";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Puoi assegnare a questo Mac virtuale da %llu a %llu core del processore; il numero consigliato è %lu.\n\nAssegnare il numero massimo di core del processore non garantisce prestazioni migliori in Virtual Mac, poiché anche iPadOS richiede potenza di elaborazione per coordinare le attività di sistema.";
 "Your changes to this Virtual Mac will not be saved." = "Le modifiche a questo Virtual Mac non verranno salvate.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” e tutti i file contenuti verranno eliminati definitivamente.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” sarà in Download al prossimo avvio di un Mac virtuale con gli strumenti guest attivi.";

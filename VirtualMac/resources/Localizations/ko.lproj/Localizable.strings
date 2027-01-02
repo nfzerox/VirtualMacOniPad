@@ -60,6 +60,7 @@
 "Could Not Save" = "저장할 수 없음";
 "Could Not Start Installer" = "설치 프로그램을 시작할 수 없음";
 "Couldn’t Export Diagnostics" = "진단을 내보낼 수 없음";
+"Couldn’t Receive File" = "파일을 받을 수 없음";
 "Create Github Issue" = "Github 문제 신고";
 "Create Virtual Mac" = "가상 Mac 생성";
 "Custom" = "사용자 지정";
@@ -109,6 +110,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "윈도우에 맞추기는 전체 화면을 표시합니다. 윈도우 채우기는 윈도우 비율이 다르면 가장자리를 자릅니다.";
 "Fix External Display Scroll Direction" = "외장 디스플레이 스크롤 방향 수정";
 "Fix Keyboard Crash" = "키보드 충돌 수정";
+"Fix Stuck AirDrop Alerts" = "멈춘 AirDrop 알림 수정";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "‘멈춘 AirDrop 알림 수정’은 Virtual Mac이 열려 있지 않을 때에도 실패한 전송이 이후 전송을 막지 않도록 합니다.";
 "Fix with Coding Agent" = "코딩 에이전트로 해결";
 "Force Shut Down" = "강제 종료";
 "Force Shut Down Virtual Mac?" = "가상 Mac을 강제로 종료하시겠습니까?";
@@ -195,6 +198,7 @@
 "Read & Write" = "읽기 및 쓰기";
 "Read Only" = "읽기 전용";
 "Reading restore image…" = "복원 이미지 읽는 중…";
+"Received with iPad AirDrop" = "iPad의 AirDrop으로 받음";
 "Recommended macOS Release" = "권장macOS 릴리스";
 "Record the Problem" = "문제 기록";
 "Record the Problem Again" = "문제 다시 기록";
@@ -211,6 +215,7 @@
 "Save" = "저장";
 "Save a ZIP file containing logs and crash reports." = "로그와 충돌 보고서가 포함된 ZIP 파일을 저장합니다.";
 "Save Diagnostics to Files" = "진단 정보를 파일에 저장";
+"Saved for Your Virtual Mac" = "가상 Mac용으로 저장됨";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "문제가 발생한 후 화면 기록이 시작되어 당시 상황이 기록되지 않았습니다.\n\n기록을 계속한 상태로 문제를 일으킨 단계를 반복하십시오. 이 보고서가 다시 나타나면 진단을 저장하고 화면 기록과 진단 ZIP을 모두 Github 문제에 첨부하십시오.";
 "Scroll with Two Fingers" = "두 손가락 터치로 스크롤";
 "Scrolling Speed" = "스크롤 속도";
@@ -321,3 +326,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "이 가상Mac에는 %llu~%llu개의 프로세서 코어를 할당할 수 있으며, 권장 코어 수는 %lu개입니다.\n\n프로세서 코어를 최대로 할당해도 가상Mac의 성능 향상이 보장되지 않습니다. iPadOS에도 시스템 작업을 처리할 프로세서 성능이 필요합니다.";
 "Your changes to this Virtual Mac will not be saved." = "이 가상 Mac의 변경사항이 저장되지 않습니다.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” 및 그 안에 저장된 모든 파일이 영구적으로 삭제됩니다.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "다음에 게스트 도구가 켜진 가상 Mac을 시작하면 “%@”이(가) 다운로드 폴더에 표시됩니다.";
