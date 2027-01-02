@@ -19,6 +19,7 @@
 "Always On" = "Selalu Nyala";
 "Another usbmuxd service took control of the virtual DFU device before it entered RestoreOS. Uninstall usbmuxd from Sileo and try again." = "Layanan usbmuxd lain mengambil alih perangkat DFU virtual sebelum masuk ke RestoreOS. Hapus instalasi usbmuxd dari Sileo, lalu coba lagi.";
 "Another Virtual Mac Is Running" = "Virtual Mac Lain Sedang Berjalan";
+"Apple Account Sign-In (Experimental)" = "Masuk Akun Apple (Eksperimental)";
 "Apple Pencil Pressure" = "Tekanan Apple Pencil";
 "Apple Pencil Pressure and Tilt" = "Tekanan dan Kemiringan Apple Pencil";
 "Audio and Acceleration" = "Audio dan Akselerasi";
@@ -116,6 +117,7 @@
 "General" = "Umum";
 "Get Help" = "Dapatkan Bantuan";
 "Height" = "Tinggi";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Jika Anda telah masuk ke Akun Apple di macOS, mulai Virtual Mac ini dan keluar terlebih dahulu. Jika tidak, Virtual Mac ini tetap ada di daftar perangkat Akun Apple Anda hingga Anda menghapusnya di sana.";
 "Incomplete Installation" = "Instalasi Belum Selesai";
 "Incomplete Installations" = "Instalasi yang Belum Selesai";
 "Input" = "Input";

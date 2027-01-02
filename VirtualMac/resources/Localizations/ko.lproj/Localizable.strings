@@ -19,6 +19,7 @@
 "Always On" = "항상 켬";
 "Another usbmuxd service took control of the virtual DFU device before it entered RestoreOS. Uninstall usbmuxd from Sileo and try again." = "가상 DFU 기기가 RestoreOS에 진입하기 전에 다른 usbmuxd 서비스가 제어권을 가져갔습니다. Sileo에서 usbmuxd를 제거한 후 다시 시도하십시오.";
 "Another Virtual Mac Is Running" = "다른 가상 Mac이 실행 중입니다";
+"Apple Account Sign-In (Experimental)" = "Apple 계정 로그인(실험적)";
 "Apple Pencil Pressure" = "Apple Pencil 압력";
 "Apple Pencil Pressure and Tilt" = "Apple Pencil 압력 및 기울기";
 "Audio and Acceleration" = "오디오 및 가속";
@@ -116,6 +117,7 @@
 "General" = "일반";
 "Get Help" = "도움말 보기";
 "Height" = "높이";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "macOS에서 Apple 계정에 로그인했다면 먼저 이 가상 Mac을 시동하고 로그아웃하십시오. 그러지 않으면 Apple 계정의 기기 목록에서 직접 제거할 때까지 목록에 남아 있습니다.";
 "Incomplete Installation" = "완료되지 않은 설치";
 "Incomplete Installations" = "완료되지 않은 설치";
 "Input" = "입력";

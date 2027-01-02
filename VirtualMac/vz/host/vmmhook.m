@@ -30,6 +30,7 @@
 #include <mach-o/loader.h>
 #include <mach/mach_time.h>
 #include <ptrauth.h>
+#include <libkern/OSCacheControl.h>
 #include <pthread.h>
 #include <sys/mman.h>
 #include <sys/socket.h>
@@ -433,6 +434,9 @@ static pthread_mutex_t guest_policy_mapping_lock = PTHREAD_MUTEX_INITIALIZER;
 static vmm_guest_mapping_t guest_policy_mappings[64];
 static size_t guest_policy_mapping_count;
 static bool guest_runtime_policy_enabled;
+static bool guest_account_compat_enabled;
+// Either feature needs the guest memory inventory and the early-kernel stop.
+static bool guest_kernel_access_enabled;
 static uint32_t guest_runtime_policy_worker_started;
 static uint32_t guest_runtime_policy_generation;
 static uint64_t guest_policy_kernel_pc;
@@ -864,6 +868,35 @@ static volatile uint32_t *guest_policy_find_csr_virtual(void) {
     return NULL;
 }
 
+#include "guest_vmm_flag.inc"
+
+static vmm_flag_result_t guest_account_compat_apply(void) {
+    vmm_guest_mapping_t mappings[64];
+    pthread_mutex_lock(&guest_policy_mapping_lock);
+    size_t count = MIN(guest_policy_mapping_count,
+                       sizeof(mappings) / sizeof(mappings[0]));
+    memcpy(mappings, guest_policy_mappings, count * sizeof(mappings[0]));
+    pthread_mutex_unlock(&guest_policy_mapping_lock);
+    vmm_flag_guest_t guest = {
+        .mappings = mappings, .count = count, .ttbr1 = guest_policy_ttbr1,
+    };
+    if (!guest_policy_translation_parameters(guest_policy_tcr,
+                                             &guest.translation))
+        return kVMMFlagUnsupported;
+    return vmm_flag_apply(&guest, guest_policy_kernel_pc);
+}
+
+static void guest_account_compat_worker(uint32_t generation) {
+    for (unsigned attempt = 0; attempt < 400; ++attempt) {
+        if (generation != __atomic_load_n(
+                &guest_runtime_policy_generation, __ATOMIC_ACQUIRE))
+            return;
+        if (guest_account_compat_apply() != kVMMFlagNotReady) return;
+        usleep(50 * 1000);
+    }
+    logf_("[AccountCompat] not applied: the guest kernel was not found");
+}
+
 static void guest_policy_worker(uint32_t generation) {
     volatile uint32_t *csr = NULL;
 #if EXPERIMENT_VENTURA_OPENGL
@@ -925,7 +958,7 @@ static void guest_policy_worker(uint32_t generation) {
 static void guest_policy_start_worker_if_needed(uint64_t kernelPC,
                                                  uint64_t ttbr1,
                                                  uint64_t tcr) {
-    if (!guest_runtime_policy_enabled)
+    if (!guest_kernel_access_enabled)
         return;
     uint32_t expected = 0;
     if (!__atomic_compare_exchange_n(&guest_runtime_policy_worker_started,
@@ -941,28 +974,35 @@ static void guest_policy_start_worker_if_needed(uint64_t kernelPC,
     // can enter the guest again. Apply the policy synchronously so AMFI and
     // dyld cannot latch the signed LocalPolicy first. The asynchronous worker
     // below remains responsible for the later csr_bootstrap import.
-    volatile uint32_t *csr = guest_policy_find_csr_virtual();
+    volatile uint32_t *csr = guest_runtime_policy_enabled
+        ? guest_policy_find_csr_virtual() : NULL;
     if (csr) {
         uint32_t current = __atomic_load_n(csr, __ATOMIC_ACQUIRE);
         if (current != 0x6f) {
             __atomic_store_n(csr, 0x6f, __ATOMIC_RELEASE);
             logf_("[GuestPolicy] early guest CSR 0x%x -> 0x6f", current);
         }
-    } else {
+    } else if (guest_runtime_policy_enabled) {
         logf_("[GuestPolicy] early guest CSR policy was not found");
     }
+    bool accountRetry = guest_account_compat_enabled &&
+        guest_account_compat_apply() == kVMMFlagNotReady;
 
     expected = 2;
     if (!__atomic_compare_exchange_n(&guest_runtime_policy_worker_started,
             &expected, 1, false, __ATOMIC_RELEASE, __ATOMIC_ACQUIRE))
         return;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        guest_policy_worker(generation);
+        if (guest_runtime_policy_enabled) guest_policy_worker(generation);
     });
+    if (accountRetry)
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            guest_account_compat_worker(generation);
+        });
 }
 
 static void guest_policy_rearm_after_reboot(void) {
-    if (!guest_runtime_policy_enabled)
+    if (!guest_kernel_access_enabled)
         return;
     __atomic_add_fetch(&guest_runtime_policy_generation, 1,
                        __ATOMIC_ACQ_REL);
@@ -2937,6 +2977,10 @@ __attribute__((constructor)) static void hook_init(void) {
     runtime_debug_logging = environment_flag_enabled("VZ_DEBUG_LOGGING");
     guest_runtime_policy_enabled =
         environment_flag_enabled("VZ_GUEST_RUNTIME_POLICY");
+    guest_account_compat_enabled =
+        environment_flag_enabled("VZ_GUEST_ACCOUNT_COMPAT");
+    guest_kernel_access_enabled =
+        guest_runtime_policy_enabled || guest_account_compat_enabled;
     runtime_trace_all_vcpu = runtime_debug_logging &&
         environment_flag_enabled("VMMHOOK_TRACE_VCPU");
     const char *xpcLimit = getenv("VMMHOOK_TRACE_XPC_LIMIT");
@@ -3218,7 +3262,7 @@ _ip_hv_vm_create __attribute__((section("__DATA,__interpose"))) =
 extern int hv_vm_map(void *addr, uint64_t ipa, size_t size, uint64_t flags);
 static int vmm_hv_vm_map(void *addr, uint64_t ipa, size_t size, uint64_t flags) {
     int rc = hv_vm_map(addr, ipa, size, flags);
-    if (rc == 0 && guest_runtime_policy_enabled) {
+    if (rc == 0 && guest_kernel_access_enabled) {
         pthread_mutex_lock(&guest_policy_mapping_lock);
         if (guest_policy_mapping_count <
             sizeof(guest_policy_mappings) / sizeof(guest_policy_mappings[0])) {
@@ -3333,7 +3377,7 @@ static int vmm_hv_vcpu_set_reg(uint64_t vcpu, uint32_t reg, uint64_t value) {
     // address when a guest reboots while the VMM process remains alive. This
     // is the earliest reliable lifecycle event: guest-agent reconnect is too
     // late because AMFI has already initialized by then.
-    if (rc == 0 && guest_runtime_policy_enabled && vcpu == 0 &&
+    if (rc == 0 && guest_kernel_access_enabled && vcpu == 0 &&
         reg == 31 /* HV_REG_PC */ && value < UINT64_C(0x100000000) &&
         __atomic_load_n(&guest_runtime_policy_worker_started,
                         __ATOMIC_ACQUIRE) != 0)
@@ -3355,7 +3399,7 @@ static int vmm_hv_vcpu_run(uint64_t vcpu) {
         logf_("[vmmhook] hv_vcpu_run CALLED vcpu=0x%llx%s",
               (unsigned long long)vcpu, first_run ? " (first)" : "");
     int rc = hv_vcpu_run(vcpu);
-    if (guest_runtime_policy_enabled &&
+    if (guest_kernel_access_enabled &&
         !__atomic_load_n(&guest_runtime_policy_worker_started,
                          __ATOMIC_ACQUIRE)) {
         uint64_t pc = 0, ttbr1 = 0, tcr = 0;

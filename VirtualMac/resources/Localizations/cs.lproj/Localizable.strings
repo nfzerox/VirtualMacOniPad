@@ -19,6 +19,7 @@
 "Always On" = "Vždy zapnuto";
 "Another usbmuxd service took control of the virtual DFU device before it entered RestoreOS. Uninstall usbmuxd from Sileo and try again." = "Jiná služba usbmuxd převzala virtuální zařízení DFU před přechodem do RestoreOS. Odinstalujte usbmuxd v Sileo a zkuste to znovu.";
 "Another Virtual Mac Is Running" = "Je spuštěný jiný virtuální Mac";
+"Apple Account Sign-In (Experimental)" = "Přihlášení k účtu Apple (experimentální)";
 "Apple Pencil Pressure" = "Přítlak Apple Pencilu";
 "Apple Pencil Pressure and Tilt" = "Přítlak a náklon Apple Pencilu";
 "Audio and Acceleration" = "Zvuk a akcelerace";
@@ -116,6 +117,7 @@
 "General" = "Obecné";
 "Get Help" = "Nápověda";
 "Height" = "Výška";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Pokud jste se v macOS přihlásili k účtu Apple, nejprve tento virtuální Mac spusťte a odhlaste se. Jinak zůstane v seznamu zařízení vašeho účtu Apple, dokud ho tam neodstraníte.";
 "Incomplete Installation" = "Nedokončená instalace";
 "Incomplete Installations" = "Nedokončené instalace";
 "Input" = "Vstup";

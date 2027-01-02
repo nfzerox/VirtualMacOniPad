@@ -19,6 +19,7 @@
 "Always On" = "Mindig bekapcsolva";
 "Another usbmuxd service took control of the virtual DFU device before it entered RestoreOS. Uninstall usbmuxd from Sileo and try again." = "Egy másik usbmuxd-szolgáltatás átvette a virtuális DFU-eszköz irányítását, mielőtt az RestoreOS módba lépett. Távolítsa el az usbmuxd csomagot a Sileóban, majd próbálja újra.";
 "Another Virtual Mac Is Running" = "Egy másik virtuális Mac fut";
+"Apple Account Sign-In (Experimental)" = "Bejelentkezés Apple-fiókba (kísérleti)";
 "Apple Pencil Pressure" = "Apple Pencil nyomásérzékelése";
 "Apple Pencil Pressure and Tilt" = "Apple Pencil nyomás és dőlés";
 "Audio and Acceleration" = "Hang és gyorsítás";
@@ -116,6 +117,7 @@
 "General" = "Általános";
 "Get Help" = "Súgó";
 "Height" = "Magasság";
+"If you signed in to an Apple Account in macOS, start this Virtual Mac and sign out first. Otherwise it stays in your Apple Account device list until you remove it there." = "Ha bejelentkezett egy Apple-fiókba a macOS rendszerben, először indítsa el ezt a virtuális Macet, és jelentkezzen ki. Ellenkező esetben az Apple-fiókja eszközlistáján marad, amíg ott el nem távolítja.";
 "Incomplete Installation" = "Hiányos telepítés";
 "Incomplete Installations" = "Hiányos telepítések";
 "Input" = "Bemenet";
