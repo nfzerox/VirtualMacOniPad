@@ -25,8 +25,8 @@ Virtual Mac on iPad requires an iPad Pro (M1, M2) or iPad Air (M1) running iPadO
 
 If your iPad is running a newer version of iPadOS, you can use either:
 - [iDream](https://github.com/JacobSalih/iDream) or [Henge](https://github.com/Leviidev/Henge): Fast, easy-to-use JIT-based macOS emulators that work on the latest iPadOS and iOS, without jailbreaking or setting up complex configuration. These are recommended for most users.
-- [macOS on iPad](https://github.com/nfzerox/macOSOniPad): Run macOS Golden Gate 27 natively (bare metal) on iPad Pro (A12Z, A12X), and can be ported to any other iPad with A12 and A13 chip. Requires Waveshare RP2350-USB-A for tethered boot.
-- [Refract](https://github.com/CelestialSayuki/refract): Run macOS Monterey 12 natively (bare metal) on iPad Air 2 (A8X). Requires a computer for tethered boot.
+- [macOS on iPad](https://github.com/nfzerox/macOSOniPad): Run macOS Golden Gate 27 natively (bare metal) on iPad Pro (A12Z, A12X) and iPad Air 3 (A12), and can be ported to any other iPad with A12 and A13 chip. Requires Waveshare RP2350-USB-A for tethered boot.
+- [Refract](https://github.com/CelestialSayuki/refract): Run macOS Monterey 12 natively (bare metal) on iPad with A7, A8 and A8X chip. Requires a computer for tethered boot.
 - [macPad](https://github.com/DCMMC/macPad): Run macOS userland and apps at native performance on iPadOS, at the cost of app compatibility and configuration complexity. This is for advanced users who are comfortable with using frontier coding agents to troubleshoot.
 
 Virtualizing on iPadOS 16.4 or later with hardware hypervisor presents additional challenges because [Hypervisor support was removed from the iPadOS XNU kernel](https://x.com/UTMapp/status/1708907045314035986). Contributions are welcome!
