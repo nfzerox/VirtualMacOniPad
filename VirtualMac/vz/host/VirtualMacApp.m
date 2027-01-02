@@ -6274,8 +6274,10 @@ static void disconnectExternalDisplay(void) {
                     stringByResolvingSymlinksInPath];
         BOOL copy = inbox && [url.path.stringByResolvingSymlinksInPath
             hasPrefix:[inbox stringByAppendingString:@"/"]];
+        // Any other file belongs to someone else, such as AirDrop itself,
+        // which may not be done with it. Copy those and leave them alone.
         printf("[VirtualMac] file opened in_place=%d inbox=%d\n", inPlace, copy);
-        [self receiveFile:url movable:!inPlace || copy];
+        [self receiveFile:url movable:copy];
         return YES;
     }
     if (![url.scheme isEqualToString:@"virtualmac"]) return NO;

@@ -259,7 +259,11 @@ done
 
 metadata="$(find "$STAGE" -type f \( -name .DS_Store -o -name '._*' \) -print -quit)"
 [[ -z "$metadata" ]] || die "host metadata was packaged: ${metadata#"$STAGE/"}"
-extended_attribute="$(xattr -lr "$STAGE" 2>/dev/null | head -1)"
+# com.apple.provenance is a host-only attribute macOS 26+ attaches to every
+# file a process creates and that xattr -c cannot strip; dpkg-deb never
+# archives extended attributes, so it cannot reach the package.
+extended_attribute="$(xattr -lr "$STAGE" 2>/dev/null |
+    grep -v ': com\.apple\.provenance:' | sed -n 1p || true)"
 [[ -z "$extended_attribute" ]] ||
     die "extended attribute was packaged: $extended_attribute"
 bridge_support="$(find "$FRAMEWORKS" -type d -name BridgeSupport -print -quit)"
