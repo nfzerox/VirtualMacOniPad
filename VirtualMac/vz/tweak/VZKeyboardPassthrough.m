@@ -2,6 +2,8 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 
+#import "VZAirDropAlert.h"
+
 #include <dlfcn.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -474,6 +476,13 @@ static void VZInstallKeyboardPassthrough(void)
         CFNotificationCenterGetDarwinNotifyCenter(), NULL,
         VZSettingsChanged, CFSTR("com.mac.virtual.settings-changed"),
         NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    // The extension normally answers within a second of the file arriving.
+    if (VZInstallAirDropAlertFix(
+            objc_getClass("_SBSUICFUserNotificationContentHostViewController"),
+            5.0, Log))
+        Log("installed stuck AirDrop alert fix");
+    else
+        Log("AirDrop alert content host unavailable");
     Class springBoard = objc_getClass("SpringBoard");
     VZScheduleOneShotOpen();
     Method method = class_getInstanceMethod(
