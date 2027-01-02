@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "«Вписать в окно» показывает весь дисплей. «Заполнить окно» обрезает края, если форма окна отличается.";
 "Fix External Display Scroll Direction" = "Исправить направление прокрутки на внешнем дисплее";
 "Fix Keyboard Crash" = "Исправить сбой клавиатуры";
+"Fix Stuck AirDrop Alerts" = "Исправить зависшие уведомления AirDrop";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "«Исправить зависшие уведомления AirDrop» не дает неудачной передаче блокировать последующие, даже если Virtual Mac не открыт.";
 "Fix with Coding Agent" = "Исправить с помощью агента программирования";
 "Force Shut Down" = "Принудительно выключить";
 "Force Shut Down Virtual Mac?" = "Принудительно выключить виртуальный Mac?";

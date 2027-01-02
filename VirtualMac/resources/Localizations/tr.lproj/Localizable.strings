@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Pencereye Sığdır tüm ekranı gösterir. Pencereyi Doldur, pencerenin şekli farklı olduğunda kenarları kırpar.";
 "Fix External Display Scroll Direction" = "Harici ekran kaydırma yönünü düzelt";
 "Fix Keyboard Crash" = "Klavye çökmesini düzelt";
+"Fix Stuck AirDrop Alerts" = "Takılan AirDrop uyarılarını düzelt";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Takılan AirDrop uyarılarını düzelt”, Virtual Mac açık değilken bile başarısız bir aktarımın sonrakileri engellemesini önler.";
 "Fix with Coding Agent" = "Kodlama aracısıyla düzelt";
 "Force Shut Down" = "Kapatmaya Zorla";
 "Force Shut Down Virtual Mac?" = "Sanal Mac Kapatmaya Zorlansın mı?";

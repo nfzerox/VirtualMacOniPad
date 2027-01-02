@@ -21,6 +21,7 @@ NSString * const VZTouchLongPressRightClickKey = @"TouchLongPressRightClick";
 NSString * const VZShowCursorWhenUsingTouchKey = @"ShowCursorWhenUsingTouch";
 NSString * const VZKeyboardCrashWorkaroundKey = @"KeyboardCrashWorkaround";
 NSString * const VZExternalDisplayScrollFixKey = @"ExternalDisplayScrollFix";
+NSString * const VZAirDropAlertFixKey = @"AirDropAlertFix";
 NSString * const VZScrollingSpeedKey = @"ScrollingSpeed";
 NSString * const VZHUDOpacityKey = @"HUDOpacity";
 NSString * const VZDebugLoggingKey = @"DebugLogging";
@@ -109,6 +110,8 @@ BOOL VZIsRootHideEnvironment(void)
         VZShowCursorWhenUsingTouchKey: @YES,
         VZKeyboardCrashWorkaroundKey: @YES,
         VZExternalDisplayScrollFixKey: @YES,
+        // SpringBoard applies this one, whether or not the app is open.
+        VZAirDropAlertFixKey: @YES,
         VZScrollingSpeedKey: @"0.25",
         VZHUDOpacityKey: @"0.55",
         VZDebugLoggingKey: VZDebugLoggingModeOff,

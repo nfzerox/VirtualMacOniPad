@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "«Умістити у вікні» показує весь дисплей. «Заповнити вікно» обрізає краї, якщо форма вікна відрізняється.";
 "Fix External Display Scroll Direction" = "Виправити напрямок прокручування на зовнішньому дисплеї";
 "Fix Keyboard Crash" = "Виправити збій клавіатури";
+"Fix Stuck AirDrop Alerts" = "Виправити завислі сповіщення AirDrop";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "«Виправити завислі сповіщення AirDrop» не дає невдалому передаванню блокувати наступні, навіть якщо Virtual Mac не відкрито.";
 "Fix with Coding Agent" = "Виправити за допомогою агента програмування";
 "Force Shut Down" = "Принудительно вимкнути";
 "Force Shut Down Virtual Mac?" = "Принудительно вимкнути віртуальний Mac?";

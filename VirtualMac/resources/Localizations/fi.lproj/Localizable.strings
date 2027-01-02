@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Sovita ikkunaan näyttää koko näytön. Täytä ikkuna rajaa reunat, jos ikkuna on eri muotoinen.";
 "Fix External Display Scroll Direction" = "Korjaa ulkoisen näytön vierityssuunta";
 "Fix Keyboard Crash" = "Korjaa näppäimistön kaatuminen";
+"Fix Stuck AirDrop Alerts" = "Korjaa jumittuneet AirDrop-ilmoitukset";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "Korjaa jumittuneet AirDrop-ilmoitukset estää epäonnistunutta siirtoa estämästä myöhempiä siirtoja, vaikka Virtual Mac ei olisi auki.";
 "Fix with Coding Agent" = "Korjaa koodausagentin avulla";
 "Force Shut Down" = "Pakota sammutus";
 "Force Shut Down Virtual Mac?" = "Pakotetaanko virtuaalisen Macin sammutus?";

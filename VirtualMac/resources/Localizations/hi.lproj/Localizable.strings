@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "विंडो में फ़िट पूरी डिस्प्ले दिखाता है। विंडो भरें, विंडो का आकार अलग होने पर किनारों को काटता है।";
 "Fix External Display Scroll Direction" = "बाहरी डिस्प्ले की स्क्रॉल दिशा ठीक करें";
 "Fix Keyboard Crash" = "कीबोर्ड क्रैश ठीक करें";
+"Fix Stuck AirDrop Alerts" = "अटके हुए AirDrop अलर्ट ठीक करें";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“अटके हुए AirDrop अलर्ट ठीक करें” किसी विफल ट्रांसफ़र को बाद के ट्रांसफ़र रोकने से बचाता है, भले ही Virtual Mac खुला न हो।";
 "Fix with Coding Agent" = "कोडिंग एजेंट से ठीक करें";
 "Force Shut Down" = "ज़बरदस्ती बंद करें";
 "Force Shut Down Virtual Mac?" = "वर्चुअल Mac को ज़बरदस्ती बंद करें?";

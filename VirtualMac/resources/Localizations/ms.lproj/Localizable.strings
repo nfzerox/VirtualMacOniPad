@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Muat dalam Tetingkap memaparkan keseluruhan paparan. Penuhi Tetingkap memangkas bahagian tepi apabila bentuk jendela berbeza.";
 "Fix External Display Scroll Direction" = "Baiki arah tatal paparan luaran";
 "Fix Keyboard Crash" = "Baiki kegagalan papan kekunci";
+"Fix Stuck AirDrop Alerts" = "Baiki Makluman AirDrop yang Tersekat";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Baiki Makluman AirDrop yang Tersekat” menghalang pemindahan yang gagal daripada menyekat pemindahan seterusnya, walaupun Virtual Mac tidak dibuka.";
 "Fix with Coding Agent" = "Baiki dengan ejen pengaturcaraan";
 "Force Shut Down" = "Paksa Matikan";
 "Force Shut Down Virtual Mac?" = "Paksa Matikan Mac maya?";

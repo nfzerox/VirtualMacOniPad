@@ -236,7 +236,7 @@ static NSString *VZSettingsFittingTitle(UITableView *tableView,
 {
     (void)tableView;
     return section == 0 ? 4 : section == 1 ? 6 : section == 2 ? 5 :
-        section == 3 ? 3 : section == 4 ? 3 : section == 5 ? 2 :
+        section == 3 ? 4 : section == 4 ? 3 : section == 5 ? 2 :
         section == 6 ? 1 : 4;
 }
 
@@ -258,7 +258,9 @@ static NSString *VZSettingsFittingTitle(UITableView *tableView,
             VZL(@"These options affect iPadOS only while Virtual Mac is frontmost and a Virtual Mac is running."),
             VZL(@"These options affect iOS only while Virtual Mac is frontmost and a Virtual Mac is running."));
     if (section == 3)
-        return VZL(@"Debug Logging takes effect the next time a Virtual Mac starts.");
+        return [NSString stringWithFormat:@"%@\n\n%@",
+            VZL(@"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open."),
+            VZL(@"Debug Logging takes effect the next time a Virtual Mac starts.")];
     return nil;
 }
 
@@ -432,9 +434,10 @@ static NSString *VZSettingsFittingTitle(UITableView *tableView,
     } else if (indexPath.section == 3) {
         NSArray *titles = @[VZL(@"Fix Keyboard Crash"),
                             VZL(@"Fix External Display Scroll Direction"),
+                            VZL(@"Fix Stuck AirDrop Alerts"),
                             VZL(@"Debug Logging")];
         cell.textLabel.text = titles[indexPath.row];
-        if (indexPath.row == 2) {
+        if (indexPath.row == 3) {
             NSString *mode = [settings stringForKey:VZDebugLoggingKey];
             cell.detailTextLabel.text =
                 [mode isEqualToString:VZDebugLoggingModeAlways]
@@ -445,7 +448,8 @@ static NSString *VZSettingsFittingTitle(UITableView *tableView,
             return cell;
         }
         NSArray *keys = @[VZKeyboardCrashWorkaroundKey,
-                          VZExternalDisplayScrollFixKey];
+                          VZExternalDisplayScrollFixKey,
+                          VZAirDropAlertFixKey];
         UISwitch *toggle = [[[UISwitch alloc] init] autorelease];
         toggle.tag = 100 + indexPath.row;
         toggle.on = [settings boolForKey:keys[indexPath.row]];
@@ -507,7 +511,8 @@ static NSString *VZSettingsFittingTitle(UITableView *tableView,
                             VZMultitaskingGestureSuppressionKey,
                             VZHomeIndicatorSuppressionKey];
     NSArray *compatibilityKeys = @[VZKeyboardCrashWorkaroundKey,
-                                   VZExternalDisplayScrollFixKey];
+                                   VZExternalDisplayScrollFixKey,
+                                   VZAirDropAlertFixKey];
     NSString *key = sender.tag >= 100 ? compatibilityKeys[sender.tag - 100]
         : sender.tag >= 30 ? iPadOSKeys[sender.tag - 30]
         : sender.tag == 20 ? VZKeyboardShortcutCaptureKey
@@ -736,7 +741,7 @@ static NSString *VZSettingsFittingTitle(UITableView *tableView,
         [self chooseDisplayScalingFrom:cell];
     else if (indexPath.section == 0 && indexPath.row == 2)
         [self chooseHUDVisibilityFrom:cell];
-    else if (indexPath.section == 3 && indexPath.row == 2)
+    else if (indexPath.section == 3 && indexPath.row == 3)
         [self chooseDebugLoggingFrom:cell];
     else if (indexPath.section == 2 && indexPath.row == 4) {
         VZGamepadSettingsViewController *gamepad =

@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "พอดีกับหน้าต่างจะแสดงทั้งจอ ส่วนเต็มหน้าต่างจะครอบขอบเมื่อหน้าต่างมีสัดส่วนต่างกัน";
 "Fix External Display Scroll Direction" = "แก้ไขทิศทางการเลื่อนบนจอภาพภายนอก";
 "Fix Keyboard Crash" = "แก้ไขแป้นพิมพ์หยุดทำงาน";
+"Fix Stuck AirDrop Alerts" = "แก้ไขการเตือน AirDrop ที่ค้าง";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“แก้ไขการเตือน AirDrop ที่ค้าง” ป้องกันไม่ให้การถ่ายโอนที่ล้มเหลวขัดขวางการถ่ายโอนครั้งต่อไป แม้ไม่ได้เปิด Virtual Mac อยู่";
 "Fix with Coding Agent" = "แก้ไขด้วยเอเจนต์เขียนโค้ด";
 "Force Shut Down" = "บังคับปิดเครื่อง";
 "Force Shut Down Virtual Mac?" = "บังคับปิด Virtual Mac หรือไม่";

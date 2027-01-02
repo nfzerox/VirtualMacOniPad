@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "“适应窗口”会显示完整画面。“填满窗口”会在窗口形状不同时裁剪画面边缘。";
 "Fix External Display Scroll Direction" = "修复外接显示器滚动方向";
 "Fix Keyboard Crash" = "修复键盘崩溃";
+"Fix Stuck AirDrop Alerts" = "修复卡住的隔空投送提醒";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“修复卡住的隔空投送提醒”可防止失败的传输阻碍后续传输，即使 Virtual Mac 未打开也有效。";
 "Fix with Coding Agent" = "使用编程智能体修复";
 "Force Shut Down" = "强制关机";
 "Force Shut Down Virtual Mac?" = "要强制关闭虚拟Mac吗？";

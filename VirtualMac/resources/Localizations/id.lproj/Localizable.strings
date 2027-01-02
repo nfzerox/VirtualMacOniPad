@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Pas di Jendela menampilkan seluruh layar. Penuhi Jendela memangkas tepi saat bentuk jendela berbeda.";
 "Fix External Display Scroll Direction" = "Perbaiki arah gulir layar eksternal";
 "Fix Keyboard Crash" = "Perbaiki crash keyboard";
+"Fix Stuck AirDrop Alerts" = "Perbaiki Peringatan AirDrop yang Macet";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Perbaiki Peringatan AirDrop yang Macet” mencegah transfer yang gagal memblokir transfer berikutnya, bahkan saat Virtual Mac tidak dibuka.";
 "Fix with Coding Agent" = "Perbaiki dengan agen pemrograman";
 "Force Shut Down" = "Paksa Matikan";
 "Force Shut Down Virtual Mac?" = "Paksa Matikan Virtual Mac?";

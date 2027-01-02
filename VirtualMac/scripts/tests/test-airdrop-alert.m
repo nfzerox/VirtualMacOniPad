@@ -33,6 +33,8 @@ typedef void (^Completion)(void);
 @end
 
 static int gChecks, gFailures, gLogs;
+static BOOL gOn = YES;
+static BOOL Enabled(void) { return gOn; }
 static void CountLog(const char *message) { (void)message; gLogs++; }
 static void Check(BOOL passed, const char *name)
 {
@@ -61,11 +63,11 @@ int main(void)
     NSString *airDrop = @"com.apple.Sharing.AirDropAlertUI";
     __block int count = 0;
     @autoreleasepool {
-        Check(!VZInstallAirDropAlertFix(Nil, 0.2, CountLog), "missing class");
-        Check(!VZInstallAirDropAlertFix(WrongHost.class, 0.2, CountLog),
+        Check(!VZInstallAirDropAlertFix(Nil, 0.2, Enabled, CountLog), "missing class");
+        Check(!VZInstallAirDropAlertFix(WrongHost.class, 0.2, Enabled, CountLog),
               "different signature is left alone");
-        Check(VZInstallAirDropAlertFix(FakeHost.class, 0.2, CountLog), "install");
-        Check(!VZInstallAirDropAlertFix(FakeHost.class, 0.2, CountLog),
+        Check(VZInstallAirDropAlertFix(FakeHost.class, 0.2, Enabled, CountLog), "install");
+        Check(!VZInstallAirDropAlertFix(FakeHost.class, 0.2, Enabled, CountLog),
               "second install is refused");
 
         [Host(airDrop, YES) configureWithCompletion:^{ count++; }];
@@ -102,6 +104,19 @@ int main(void)
         Check(count == 0, "other alerts are never answered");
         other.pending();
         Check(count == 1, "other alerts still work");
+
+        count = 0;
+        gOn = NO;
+        FakeHost *off = Host(airDrop, NO);
+        [off configureWithCompletion:^{ count++; }];
+        Run(0.4);
+        Check(count == 0, "switched off, iPadOS behaves as usual");
+        off.pending();
+        Check(count == 1, "switched off, normal answers still work");
+        gOn = YES;
+        [Host(airDrop, NO) configureWithCompletion:^{ count++; }];
+        Run(0.4);
+        Check(count == 2, "switching back on applies to the next alert");
 
         [Host(airDrop, NO) configureWithCompletion:nil];
         count = 0;

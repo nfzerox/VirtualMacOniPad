@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "״התאמה לחלון״ מציגה את כל הצג. ״מילוי החלון״ חותך את הקצוות כאשר צורת החלון שונה.";
 "Fix External Display Scroll Direction" = "תיקון כיוון הגלילה בצג חיצוני";
 "Fix Keyboard Crash" = "תיקון קריסת המקלדת";
+"Fix Stuck AirDrop Alerts" = "תיקון התראות AirDrop תקועות";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "„תיקון התראות AirDrop תקועות” מונע מהעברה שנכשלה לחסום העברות הבאות, גם כאשר Virtual Mac אינו פתוח.";
 "Fix with Coding Agent" = "תיקון באמצעות סוכן תכנות";
 "Force Shut Down" = "אילוץ כיבוי";
 "Force Shut Down Virtual Mac?" = "לאלץ כיבוי של ה-Mac הווירטואלי?";

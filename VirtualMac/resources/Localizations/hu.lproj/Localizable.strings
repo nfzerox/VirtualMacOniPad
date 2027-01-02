@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Az Ablakhoz igazítás a teljes kijelzőt mutatja. Az Ablak kitöltése levágja a széleket, ha az ablak alakja eltér.";
 "Fix External Display Scroll Direction" = "Külső kijelző görgetési irányának javítása";
 "Fix Keyboard Crash" = "Billentyűzet-összeomlás javítása";
+"Fix Stuck AirDrop Alerts" = "Elakadt AirDrop-figyelmeztetések javítása";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "Az „Elakadt AirDrop-figyelmeztetések javítása” beállítás megakadályozza, hogy egy sikertelen átvitel blokkolja a későbbieket, akkor is, ha a Virtual Mac nincs megnyitva.";
 "Fix with Coding Agent" = "Javítás programozási ügynökkel";
 "Force Shut Down" = "Kényszerített leállítás";
 "Force Shut Down Virtual Mac?" = "Kényszeríti a virtuális Mac leállítását?";

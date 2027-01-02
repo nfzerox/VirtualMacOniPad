@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Η Προσαρμογή στο παράθυρο εμφανίζει ολόκληρη την οθόνη. Η Κάλυψη παραθύρου περικόπτει τις άκρες όταν το παράθυρο έχει διαφορετικό σχήμα.";
 "Fix External Display Scroll Direction" = "Διόρθωση κατεύθυνσης κύλισης σε εξωτερική οθόνη";
 "Fix Keyboard Crash" = "Διόρθωση σφάλματος πληκτρολογίου";
+"Fix Stuck AirDrop Alerts" = "Διόρθωση κολλημένων ειδοποιήσεων AirDrop";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "Η επιλογή «Διόρθωση κολλημένων ειδοποιήσεων AirDrop» αποτρέπει μια αποτυχημένη μεταφορά από το να εμποδίζει τις επόμενες, ακόμη και όταν το Virtual Mac δεν είναι ανοιχτό.";
 "Fix with Coding Agent" = "Διόρθωση με βοηθό προγραμματισμού";
 "Force Shut Down" = "Εξαναγκασμένος τερματισμός";
 "Force Shut Down Virtual Mac?" = "Εξαναγκασμένος τερματισμός Εικονικού Mac;";

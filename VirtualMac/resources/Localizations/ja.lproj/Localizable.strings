@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "「ウインドウに合わせる」は画面全体を表示します。「ウインドウを埋める」はウインドウの縦横比が異なる場合に端を切り取ります。";
 "Fix External Display Scroll Direction" = "外部ディスプレイのスクロール方向を修正";
 "Fix Keyboard Crash" = "キーボードのクラッシュを修正";
+"Fix Stuck AirDrop Alerts" = "表示されないAirDropの通知を修正";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "「表示されないAirDropの通知を修正」は、失敗した転送がその後の転送を妨げるのを防ぎます。Virtual Macを開いていないときも機能します。";
 "Fix with Coding Agent" = "コーディングエージェントで修正";
 "Force Shut Down" = "強制終了";
 "Force Shut Down Virtual Mac?" = "仮想Macを強制終了しますか？";

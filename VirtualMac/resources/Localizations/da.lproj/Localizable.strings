@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Tilpas til vindue viser hele skærmen. Udfyld vindue beskærer kanterne, når vinduet har en anden form.";
 "Fix External Display Scroll Direction" = "Ret rulleretning på ekstern skærm";
 "Fix Keyboard Crash" = "Ret tastaturnedbrud";
+"Fix Stuck AirDrop Alerts" = "Ret fastlåste AirDrop-advarsler";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "Ret fastlåste AirDrop-advarsler forhindrer, at en mislykket overførsel blokerer senere overførsler, også når Virtual Mac ikke er åben.";
 "Fix with Coding Agent" = "Løs det med en kodningsagent";
 "Force Shut Down" = "Gennemtving nedlukning";
 "Force Shut Down Virtual Mac?" = "Gennemtving nedlukning af Virtual Mac?";

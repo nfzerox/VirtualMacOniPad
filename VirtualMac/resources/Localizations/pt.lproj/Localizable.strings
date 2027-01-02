@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Ajustar à janela mostra toda a tela. Preencher janela recorta as bordas quando a janela tem outro formato.";
 "Fix External Display Scroll Direction" = "Corrigir a direção da rolagem na tela externa";
 "Fix Keyboard Crash" = "Corrigir a falha do teclado";
+"Fix Stuck AirDrop Alerts" = "Corrigir alertas do AirDrop travados";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "“Corrigir alertas do AirDrop travados” impede que uma transferência com falha bloqueie as seguintes, mesmo quando o Virtual Mac não está aberto.";
 "Fix with Coding Agent" = "Corrigir com um agente de programação";
 "Force Shut Down" = "Forçar desligamento";
 "Force Shut Down Virtual Mac?" = "Forçar o desligamento do Virtual Mac?";

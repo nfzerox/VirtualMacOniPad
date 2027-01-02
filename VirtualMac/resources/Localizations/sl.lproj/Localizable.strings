@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "Prilagodi oknu prikaže ves zaslon. Zapolni okno obreže robove, kadar ima okno drugačno obliko.";
 "Fix External Display Scroll Direction" = "Odpravi smer drsenja na zunanjem zaslonu";
 "Fix Keyboard Crash" = "Odpravi sesutje tipkovnice";
+"Fix Stuck AirDrop Alerts" = "Odpravi zataknjena opozorila AirDrop";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "»Odpravi zataknjena opozorila AirDrop« prepreči, da bi neuspel prenos blokiral naslednje, tudi ko Virtual Mac ni odprt.";
 "Fix with Coding Agent" = "Odpravi s programskim agentom";
 "Force Shut Down" = "Vsili zaustavitev";
 "Force Shut Down Virtual Mac?" = "Želite prisilno zaustaviti Virtual Mac?";

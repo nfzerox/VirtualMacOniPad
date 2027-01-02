@@ -10,6 +10,7 @@ typedef void (^VZConfigureCompletion)(void);
 
 static IMP gOriginalConfigure;
 static NSTimeInterval gTimeout;
+static BOOL (*gEnabled)(void);
 static void (*gLog)(const char *message);
 
 static BOOL VZHostsAirDropAlert(id host)
@@ -30,7 +31,7 @@ static void VZConfigure(id self, SEL selector, VZConfigureCompletion completion)
 {
     void (*original)(id, SEL, VZConfigureCompletion) =
         (void (*)(id, SEL, VZConfigureCompletion))gOriginalConfigure;
-    if (!completion || !VZHostsAirDropAlert(self)) {
+    if (!completion || !VZHostsAirDropAlert(self) || !gEnabled()) {
         original(self, selector, completion);
         return;
     }
@@ -55,9 +56,10 @@ static void VZConfigure(id self, SEL selector, VZConfigureCompletion completion)
 }
 
 BOOL VZInstallAirDropAlertFix(Class hostClass, NSTimeInterval timeout,
+                              BOOL (*enabled)(void),
                               void (*log)(const char *message))
 {
-    if (!hostClass || gOriginalConfigure)
+    if (!hostClass || !enabled || gOriginalConfigure)
         return NO;
     Method method = class_getInstanceMethod(
         hostClass, sel_registerName("configureWithCompletion:"));
@@ -65,6 +67,7 @@ BOOL VZInstallAirDropAlertFix(Class hostClass, NSTimeInterval timeout,
     if (!types || strcmp(types, "v24@0:8@?16") != 0)
         return NO;
     gTimeout = timeout;
+    gEnabled = enabled;
     gLog = log;
     gOriginalConfigure = method_getImplementation(method);
     // Adds an override when the method is inherited, so that a superclass

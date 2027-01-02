@@ -109,6 +109,8 @@
 "Fit in Window shows the entire display. Fill Window crops its edges when the window has a different shape." = "윈도우에 맞추기는 전체 화면을 표시합니다. 윈도우 채우기는 윈도우 비율이 다르면 가장자리를 자릅니다.";
 "Fix External Display Scroll Direction" = "외장 디스플레이 스크롤 방향 수정";
 "Fix Keyboard Crash" = "키보드 충돌 수정";
+"Fix Stuck AirDrop Alerts" = "멈춘 AirDrop 알림 수정";
+"Fix Stuck AirDrop Alerts keeps a failed transfer from blocking later ones, even when Virtual Mac isn't open." = "‘멈춘 AirDrop 알림 수정’은 Virtual Mac이 열려 있지 않을 때에도 실패한 전송이 이후 전송을 막지 않도록 합니다.";
 "Fix with Coding Agent" = "코딩 에이전트로 해결";
 "Force Shut Down" = "강제 종료";
 "Force Shut Down Virtual Mac?" = "가상 Mac을 강제로 종료하시겠습니까?";
