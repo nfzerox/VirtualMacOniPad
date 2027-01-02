@@ -32,7 +32,7 @@ static NSString *Explain(NSString *code)
     return kFailure;
 }
 
-// The iPad puts this folder in every shared folder that macOS may write to.
+// The iPad puts this folder in the one it shares for AirDrop.
 static NSString *StagingDirectory(void)
 {
     NSFileManager *files = NSFileManager.defaultManager;
@@ -302,9 +302,8 @@ static NSString *Copy(NSString *path, NSString *directory, NSMutableSet *used)
     NSFileManager *files = NSFileManager.defaultManager;
     NSString *staging = StagingDirectory();
     if (!staging)
-        return @"This Mac has no shared folder it can write to. In Virtual Mac "
-                "on the iPad, add a shared folder to this Mac’s settings with "
-                "Read Only off, then start it again.";
+        return @"The iPad’s transfer folder isn’t available. Shut this Mac down, "
+                "start it again in Virtual Mac on the iPad, then try again.";
     NSString *request = [staging
         stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
     NSString *partial = [request stringByAppendingPathExtension:@"tmp"];

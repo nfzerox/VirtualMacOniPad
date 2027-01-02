@@ -59,6 +59,7 @@
 "Could Not Save" = "Tidak Dapat Menyimpan";
 "Could Not Start Installer" = "Pemasang Tidak Dapat Dimulakan";
 "Couldn’t Export Diagnostics" = "Tidak Dapat Mengeksport Diagnostik";
+"Couldn’t Receive File" = "Tidak Dapat Menerima Fail";
 "Create Github Issue" = "Cipta laporan di Github";
 "Create Virtual Mac" = "Cipta Mac Maya";
 "Custom" = "Tersuai";
@@ -193,6 +194,7 @@
 "Read & Write" = "Baca & Tulis";
 "Read Only" = "Hanya Baca";
 "Reading restore image…" = "Membaca imej pemulihan…";
+"Received with iPad AirDrop" = "Diterima dengan AirDrop iPad";
 "Recommended macOS Release" = "Keluaran macOS yang Disyorkan";
 "Record the Problem" = "Rakam Masalah";
 "Record the Problem Again" = "Rakam Masalah Sekali Lagi";
@@ -209,6 +211,7 @@
 "Save" = "Simpan";
 "Save a ZIP file containing logs and crash reports." = "Simpan fail ZIP yang mengandungi log dan laporan ranap.";
 "Save Diagnostics to Files" = "Simpan Diagnostik ke Fail";
+"Saved for Your Virtual Mac" = "Disimpan untuk Mac Maya Anda";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Rakaman skrin bermula selepas masalah berlaku, jadi rakaman tidak menangkap perkara yang terjadi.\n\nTeruskan rakaman, kemudian ulangi langkah yang menyebabkan masalah. Apabila laporan ini muncul lagi, simpan diagnostik dan lampirkan rakaman skrin serta fail ZIP diagnostik pada laporan Github anda.";
 "Scroll with Two Fingers" = "Tatal Sentuhan Dua Jari";
 "Scrolling Speed" = "Kelajuan Tatal";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Anda boleh memperuntukkan antara %llu hingga %llu teras pemproses kepada Mac maya ini, dengan %lu teras sebagai cadangan.\n\nMemperuntukkan bilangan maksimum teras pemproses tidak menjamin peningkatan prestasi dalam Virtual Mac kerana iPadOS juga memerlukan kuasa pemprosesan untuk menyelaras tugas sistem.";
 "Your changes to this Virtual Mac will not be saved." = "Perubahan anda pada Mac maya ini tidak akan disimpan.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” dan semua fail yang disimpan di dalamnya akan dipadam secara kekal.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” akan berada dalam Muat Turun apabila anda memulakan Mac maya seterusnya dengan Alat Tetamu dihidupkan.";

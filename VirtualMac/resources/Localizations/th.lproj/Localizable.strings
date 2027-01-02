@@ -59,6 +59,7 @@
 "Could Not Save" = "ไม่สามารถบันทึก";
 "Could Not Start Installer" = "ไม่สามารถเริ่มตัวติดตั้ง";
 "Couldn’t Export Diagnostics" = "ไม่สามารถส่งออกข้อมูลวินิจฉัยได้";
+"Couldn’t Receive File" = "ไม่สามารถรับไฟล์ได้";
 "Create Github Issue" = "สร้างรายงานใน Github";
 "Create Virtual Mac" = "สร้าง Mac เสมือน";
 "Custom" = "กำหนดเอง";
@@ -193,6 +194,7 @@
 "Read & Write" = "อ่านและเขียน";
 "Read Only" = "อ่านอย่างเดียว";
 "Reading restore image…" = "กำลังอ่านอิมเมจกู้คืน…";
+"Received with iPad AirDrop" = "ได้รับด้วย AirDrop ของ iPad";
 "Recommended macOS Release" = "รุ่น macOS ที่แนะนำ";
 "Record the Problem" = "บันทึกปัญหา";
 "Record the Problem Again" = "บันทึกปัญหาอีกครั้ง";
@@ -209,6 +211,7 @@
 "Save" = "บันทึก";
 "Save a ZIP file containing logs and crash reports." = "บันทึกไฟล์ ZIP ที่มีบันทึกและรายงานข้อขัดข้อง";
 "Save Diagnostics to Files" = "บันทึกข้อมูลวินิจฉัยไปยังไฟล์";
+"Saved for Your Virtual Mac" = "บันทึกไว้สำหรับ Mac เสมือนของคุณแล้ว";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "การบันทึกหน้าจอเริ่มหลังจากเกิดปัญหา จึงไม่ได้บันทึกสิ่งที่เกิดขึ้น\n\nให้บันทึกต่อและทำขั้นตอนที่ทำให้เกิดปัญหาซ้ำ เมื่อรายงานนี้ปรากฏอีกครั้ง ให้บันทึกข้อมูลวินิจฉัย แล้วแนบทั้งวิดีโอบันทึกหน้าจอและไฟล์ ZIP ข้อมูลวินิจฉัยในรายงาน Github";
 "Scroll with Two Fingers" = "การเลื่อนแบบสัมผัสด้วยสองนิ้ว";
 "Scrolling Speed" = "ความเร็วการเลื่อน";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "คุณสามารถจัดสรรคอร์ประมวลผลระหว่าง %llu ถึง %llu คอร์ให้ Mac เสมือนเครื่องนี้ โดยแนะนำให้ใช้ %lu คอร์\n\nการจัดสรรคอร์ประมวลผลจนถึงจำนวนสูงสุดไม่ได้รับประกันว่า Virtual Mac จะทำงานได้ดีขึ้น เนื่องจาก iPadOS ยังต้องใช้พลังประมวลผลเพื่อจัดการงานของระบบ";
 "Your changes to this Virtual Mac will not be saved." = "การเปลี่ยนแปลงของ Virtual Mac เครื่องนี้จะไม่ถูกบันทึก";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” และไฟล์ทั้งหมดที่เก็บอยู่ภายในจะถูกลบอย่างถาวร";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” จะอยู่ในรายการดาวน์โหลดเมื่อคุณเริ่ม Mac เสมือนที่เปิดใช้ เครื่องมือเกสต์ ครั้งถัดไป";

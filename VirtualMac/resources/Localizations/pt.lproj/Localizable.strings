@@ -59,6 +59,7 @@
 "Could Not Save" = "Não Foi Possível Salvar";
 "Could Not Start Installer" = "Não Foi Possível Iniciar o Instalador";
 "Couldn’t Export Diagnostics" = "Não foi possível exportar os diagnósticos";
+"Couldn’t Receive File" = "Não Foi Possível Receber o Arquivo";
 "Create Github Issue" = "Criar relato no Github";
 "Create Virtual Mac" = "Criar um Mac Virtual";
 "Custom" = "Personalizado";
@@ -193,6 +194,7 @@
 "Read & Write" = "Leitura e gravação";
 "Read Only" = "Somente leitura";
 "Reading restore image…" = "Lendo a imagem de restauração…";
+"Received with iPad AirDrop" = "Recebido com o AirDrop do iPad";
 "Recommended macOS Release" = "Versão recomendada do macOS";
 "Record the Problem" = "Gravar o problema";
 "Record the Problem Again" = "Grave o problema novamente";
@@ -209,6 +211,7 @@
 "Save" = "Salvar";
 "Save a ZIP file containing logs and crash reports." = "Salve um arquivo ZIP com registros e relatórios de falhas.";
 "Save Diagnostics to Files" = "Salvar diagnósticos em Arquivos";
+"Saved for Your Virtual Mac" = "Salvo para o Seu Mac Virtual";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "A gravação da tela começou depois que o problema ocorreu, portanto não capturou o que aconteceu.\n\nContinue gravando e repita as etapas que causaram o problema. Quando este relatório aparecer novamente, salve o diagnóstico e anexe a gravação da tela e o ZIP de diagnóstico ao relato no Github.";
 "Scroll with Two Fingers" = "Rolagem por toque com dois dedos";
 "Scrolling Speed" = "Velocidade de rolagem";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Você pode atribuir entre %llu e %llu núcleos de processador a este Mac virtual; a recomendação é de %lu núcleos.\n\nAtribuir o número máximo de núcleos de processador não garante melhor desempenho no Virtual Mac, pois o iPadOS também precisa de capacidade de processamento para coordenar tarefas do sistema.";
 "Your changes to this Virtual Mac will not be saved." = "As alterações neste Virtual Mac não serão salvas.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” e todos os arquivos armazenados nele serão apagados permanentemente.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” estará em Downloads na próxima vez que você iniciar um Mac virtual com as ferramentas de convidado ativadas.";

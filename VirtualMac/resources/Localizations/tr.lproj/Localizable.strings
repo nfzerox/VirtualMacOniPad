@@ -59,6 +59,7 @@
 "Could Not Save" = "Kaydedilemedi";
 "Could Not Start Installer" = "Yükleyici Başlatılamadı";
 "Couldn’t Export Diagnostics" = "Tanılar Dışa Aktarılamadı";
+"Couldn’t Receive File" = "Dosya Alınamadı";
 "Create Github Issue" = "Github Sorunu Oluştur";
 "Create Virtual Mac" = "Sanal Mac Oluştur";
 "Custom" = "Özel";
@@ -193,6 +194,7 @@
 "Read & Write" = "Oku ve Yaz";
 "Read Only" = "Salt Okunur";
 "Reading restore image…" = "Geri yükleme imajı okunuyor…";
+"Received with iPad AirDrop" = "iPad AirDrop ile alındı";
 "Recommended macOS Release" = "Önerilen macOS Sürümü";
 "Record the Problem" = "Sorunu Kaydet";
 "Record the Problem Again" = "Sorunu Yeniden Kaydedin";
@@ -209,6 +211,7 @@
 "Save" = "Kaydet";
 "Save a ZIP file containing logs and crash reports." = "Günlükleri ve çökme raporlarını içeren bir ZIP dosyası kaydedin.";
 "Save Diagnostics to Files" = "Tanılamayı Dosyalar’a Kaydet";
+"Saved for Your Virtual Mac" = "Sanal Mac’iniz İçin Kaydedildi";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Ekran kaydı sorun oluştuktan sonra başladığı için olanları kaydetmedi.\n\nKayda devam edin ve soruna neden olan adımları tekrarlayın. Bu rapor yeniden göründüğünde tanılamayı kaydedin ve hem ekran kaydını hem de tanılama ZIP dosyasını Github sorununuza ekleyin.";
 "Scroll with Two Fingers" = "İki Parmakla Dokunarak Kaydırma";
 "Scrolling Speed" = "Kaydırma Hızı";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Bu sanal Mac’e %llu ile %llu arasında işlemci çekirdeği atayabilirsiniz; önerilen sayı %lu çekirdektir.\n\nEn yüksek sayıda işlemci çekirdeği atamak Virtual Mac’te daha iyi performansı garanti etmez; iPadOS de sistem görevlerini koordine etmek için işlem gücüne ihtiyaç duyar.";
 "Your changes to this Virtual Mac will not be saved." = "Bu Sanal Mac’teki değişiklikleriniz kaydedilmeyecek.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” ve içinde saklanan tüm dosyalar kalıcı olarak silinecek.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@”, Konuk Araçları açık bir sanal Mac’i bir sonraki başlatışınızda İndirilenler’de olacak.";

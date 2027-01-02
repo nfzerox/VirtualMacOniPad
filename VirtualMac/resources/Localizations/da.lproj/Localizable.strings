@@ -59,6 +59,7 @@
 "Could Not Save" = "Kunne ikke gemme";
 "Could Not Start Installer" = "Installationsprogrammet kunne ikke startes";
 "Couldn’t Export Diagnostics" = "Kunne ikke eksportere diagnosticering";
+"Couldn’t Receive File" = "Arkivet kunne ikke modtages";
 "Create Github Issue" = "Opret Github-problem";
 "Create Virtual Mac" = "Opret en Virtuel Mac";
 "Custom" = "Tilpasset";
@@ -193,6 +194,7 @@
 "Read & Write" = "Læs og skriv";
 "Read Only" = "Skrivebeskyttet";
 "Reading restore image…" = "Læser gendannelsesbillede…";
+"Received with iPad AirDrop" = "Modtaget med iPadens AirDrop";
 "Recommended macOS Release" = "Anbefalet macOS-udgivelse";
 "Record the Problem" = "Optag problemet";
 "Record the Problem Again" = "Optag problemet igen";
@@ -209,6 +211,7 @@
 "Save" = "Gem";
 "Save a ZIP file containing logs and crash reports." = "Gem en ZIP-fil med logfiler og rapporter om nedbrud.";
 "Save Diagnostics to Files" = "Gem diagnosticering i Arkiver";
+"Saved for Your Virtual Mac" = "Gemt til din virtuelle Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Skærmoptagelsen blev startet, efter problemet opstod, så den optog ikke, hvad der skete.\n\nFortsæt optagelsen, og gentag de trin, der udløste problemet. Når denne rapport vises igen, skal du gemme diagnosticeringen og vedhæfte både skærmoptagelsen og diagnosticerings-ZIP-filen til dit Github-problem.";
 "Scroll with Two Fingers" = "To-fingers berøringsrulning";
 "Scrolling Speed" = "Rullehastighed";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Du kan tildele denne virtuelle Mac mellem %llu og %llu processorkerner. Det anbefalede antal er %lu.\n\nTildeling af det maksimale antal processorkerner garanterer ikke bedre ydeevne i Virtual Mac, da iPadOS også skal bruge processorkraft til at koordinere systemopgaver.";
 "Your changes to this Virtual Mac will not be saved." = "Dine ændringer til denne Virtual Mac bliver ikke gemt.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” og alle filer i den slettes permanent.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” ligger i Overførsler, næste gang du starter en virtuel Mac med gæsteværktøjer slået til.";

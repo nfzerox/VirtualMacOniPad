@@ -59,6 +59,7 @@
 "Could Not Save" = "לא ניתן היה לשמור";
 "Could Not Start Installer" = "לא ניתן היה להפעיל את תוכנית ההתקנה";
 "Couldn’t Export Diagnostics" = "לא ניתן לייצא את נתוני האבחון";
+"Couldn’t Receive File" = "לא ניתן היה לקבל את הקובץ";
 "Create Github Issue" = "יצירת דיווח ב-Github";
 "Create Virtual Mac" = "יצירת Mac וירטואלי";
 "Custom" = "מותאם אישית";
@@ -193,6 +194,7 @@
 "Read & Write" = "קריאה וכתיבה";
 "Read Only" = "קריאה בלבד";
 "Reading restore image…" = "תמונת השחזור נקראת…";
+"Received with iPad AirDrop" = "התקבל באמצעות AirDrop של ה-iPad";
 "Recommended macOS Release" = "גרסת macOS המומלצת";
 "Record the Problem" = "הקלטת הבעיה";
 "Record the Problem Again" = "הקלטת הבעיה מחדש";
@@ -209,6 +211,7 @@
 "Save" = "שמירה";
 "Save a ZIP file containing logs and crash reports." = "שמרו קובץ ZIP המכיל יומנים ודוחות קריסה.";
 "Save Diagnostics to Files" = "שמירת נתוני האבחון ב״קבצים״";
+"Saved for Your Virtual Mac" = "נשמר עבור ה-Mac הווירטואלי שלך";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "הקלטת המסך התחילה לאחר שהבעיה התרחשה, ולכן לא תיעדה את מה שקרה.\n\nהמשיכו להקליט וחזרו על השלבים שגרמו לבעיה. כשהדוח יופיע שוב, שמרו את האבחון וצרפו לדיווח ב-Github גם את הקלטת המסך וגם את קובץ ה-ZIP של האבחון.";
 "Scroll with Two Fingers" = "גלילה בשתי אצבעות";
 "Scrolling Speed" = "מהירות גלילה";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "ניתן להקצות ל-Mac הווירטואלי הזה בין %llu ל-%llu ליבות מעבד, כאשר ההמלצה היא %lu ליבות.\n\nהקצאת המספר המרבי של ליבות מעבד אינה מבטיחה ביצועים משופרים ב-Virtual Mac, מכיוון שגם iPadOS זקוקה לכוח עיבוד כדי לתאם משימות מערכת.";
 "Your changes to this Virtual Mac will not be saved." = "השינויים ב-Mac וירטואלי זה לא יישמרו.";
 "“%@” and all files stored in it will be permanently deleted." = "״%@״ וכל הקבצים המאוחסנים בו יימחקו לצמיתות.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "”%@“ יופיע ב״הורדות״ בפעם הבאה שיופעל Mac וירטואלי שבו כלי האורח פעילים.";

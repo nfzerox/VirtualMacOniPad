@@ -41,7 +41,9 @@ plutil -replace CFBundleShortVersionString -string \
 for architecture in arm64 x86_64; do
     xcrun --sdk macosx clang -arch "$architecture" -fblocks \
         -mmacosx-version-min=12.0 -framework AppKit \
+        -framework UserNotifications \
         "$VZ_REPO_ROOT/vz/guest/VirtualMacGuestToolsApp.m" \
+        "$VZ_REPO_ROOT/vz/guest/VMAirDropInbox.m" \
         -o "$OUT/VirtualMacGuestTools.$architecture"
 done
 xcrun lipo -create "$OUT/VirtualMacGuestTools.arm64" \

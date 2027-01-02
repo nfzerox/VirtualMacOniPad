@@ -59,6 +59,7 @@
 "Could Not Save" = "Bewaren mislukt";
 "Could Not Start Installer" = "Installatieprogramma kon niet worden gestart";
 "Couldn’t Export Diagnostics" = "Diagnostische gegevens konden niet worden geëxporteerd";
+"Couldn’t Receive File" = "Bestand kan niet worden ontvangen";
 "Create Github Issue" = "Github-probleem aanmaken";
 "Create Virtual Mac" = "Maak een virtuele Mac";
 "Custom" = "Aangepast";
@@ -193,6 +194,7 @@
 "Read & Write" = "Lezen en schrijven";
 "Read Only" = "Alleen-lezen";
 "Reading restore image…" = "Herstelimage lezen…";
+"Received with iPad AirDrop" = "Ontvangen met AirDrop van de iPad";
 "Recommended macOS Release" = "Aanbevolen macOS-versie";
 "Record the Problem" = "Probleem opnemen";
 "Record the Problem Again" = "Neem het probleem opnieuw op";
@@ -209,6 +211,7 @@
 "Save" = "Bewaar";
 "Save a ZIP file containing logs and crash reports." = "Bewaar een ZIP-bestand met logbestanden en crashrapporten.";
 "Save Diagnostics to Files" = "Diagnostische gegevens bewaren in Bestanden";
+"Saved for Your Virtual Mac" = "Bewaard voor je virtuele Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "De schermopname is gestart nadat het probleem optrad en heeft dus niet vastgelegd wat er gebeurde.\n\nBlijf opnemen en herhaal de stappen die het probleem veroorzaakten. Wanneer dit rapport opnieuw verschijnt, bewaar je de diagnostiek en voeg je zowel de schermopname als het diagnostische ZIP-bestand toe aan je Github-probleem.";
 "Scroll with Two Fingers" = "Scrollen met twee vingers";
 "Scrolling Speed" = "Scrollsnelheid";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "U kunt tussen %llu en %llu processorcores toewijzen aan deze virtuele Mac. %lu processorcores wordt aanbevolen.\n\nHet maximale aantal processorcores toewijzen garandeert geen betere prestaties in Virtual Mac, omdat iPadOS ook rekenkracht nodig heeft om systeemtaken te coördineren.";
 "Your changes to this Virtual Mac will not be saved." = "Uw wijzigingen aan deze Virtual Mac worden niet bewaard.";
 "“%@” and all files stored in it will be permanently deleted." = "‘%@’ en alle daarin bewaarde bestanden worden permanent verwijderd.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "‘%@’ staat in Downloads wanneer je de volgende keer een virtuele Mac start met gasttools ingeschakeld.";

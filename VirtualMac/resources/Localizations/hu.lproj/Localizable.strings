@@ -59,6 +59,7 @@
 "Could Not Save" = "Nem sikerült menteni";
 "Could Not Start Installer" = "A telepítő nem indítható el";
 "Couldn’t Export Diagnostics" = "A diagnosztika nem exportálható";
+"Couldn’t Receive File" = "A fájl fogadása nem sikerült";
 "Create Github Issue" = "Github-hibajegy létrehozása";
 "Create Virtual Mac" = "Virtuális Mac létrehozása";
 "Custom" = "Egyéni";
@@ -193,6 +194,7 @@
 "Read & Write" = "Olvasás és írás";
 "Read Only" = "Csak olvasható";
 "Reading restore image…" = "Helyreállítási lemezkép olvasása…";
+"Received with iPad AirDrop" = "Fogadva az iPad AirDropjával";
 "Recommended macOS Release" = "Ajánlott macOS-kiadás";
 "Record the Problem" = "A probléma rögzítése";
 "Record the Problem Again" = "Rögzítse újra a problémát";
@@ -209,6 +211,7 @@
 "Save" = "Mentés";
 "Save a ZIP file containing logs and crash reports." = "Mentsen egy naplókat és összeomlási jelentéseket tartalmazó ZIP-fájlt.";
 "Save Diagnostics to Files" = "Diagnosztika mentése a Fájlokba";
+"Saved for Your Virtual Mac" = "Mentve a virtuális Mac számára";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "A képernyőfelvétel a probléma bekövetkezése után indult, ezért nem rögzítette a történteket.\n\nFolytassa a felvételt, majd ismételje meg a problémát kiváltó lépéseket. Amikor ez a jelentés újra megjelenik, mentse a diagnosztikát, és csatolja a képernyőfelvételt és a diagnosztikai ZIP-fájlt a Github-hibajegyhez.";
 "Scroll with Two Fingers" = "Görgetés kétujjas érintéssel";
 "Scrolling Speed" = "Görgetési sebesség";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Ehhez a virtuális Machez %llu–%llu processzormag rendelhető; az ajánlott érték %lu mag.\n\nA maximális számú processzormag hozzárendelése nem garantál jobb teljesítményt a Virtual Macben, mivel az iPadOS-nek is szüksége van számítási teljesítményre a rendszerfeladatok összehangolásához.";
 "Your changes to this Virtual Mac will not be saved." = "A virtuális Mac módosításai nem lesznek mentve.";
 "“%@” and all files stored in it will be permanently deleted." = "A(z) „%@” és a benne tárolt összes fájl véglegesen törlődik.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "A(z) „%@” a Letöltések mappában lesz, amikor legközelebb bekapcsolt vendégeszközök mellett indít el egy virtuális Macet.";

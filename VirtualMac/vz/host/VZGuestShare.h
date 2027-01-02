@@ -3,8 +3,8 @@
 NS_ASSUME_NONNULL_BEGIN
 
 // "Send with iPad AirDrop" in the macOS Share menu (vz/guest/share) opens the
-// iPad share sheet for files from macOS. Everything goes through a shared
-// folder, so nothing extra runs in macOS:
+// iPad share sheet for files from macOS. Everything goes through a folder in the
+// VM's bundle that the app shares with it. VZGuestInbox.h is the other way.
 //
 //   <shared folder>/.VirtualMac-AirDrop/   made here while the VM runs; macOS
 //                                          takes it as "this iPad can send"

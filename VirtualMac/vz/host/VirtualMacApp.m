@@ -16,6 +16,7 @@
 #import "VZLocalization.h"
 #import "VZSupport.h"
 #import "VZGuestTools.h"
+#import "VZGuestInbox.h"
 #import "VZGuestShare.h"
 #import "VZGuestRuntimePolicy.h"
 #import "VZTrackpadScrollBridge.h"
@@ -29,6 +30,7 @@
 #include <fcntl.h>
 #include <pthread.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/sysctl.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
@@ -4258,6 +4260,7 @@ static void VZWriteInstallationAttempt(NSString *attemptPath, NSString *state,
 {
     setVMJetsamProtection(NO);
     VZGuestShareStop();
+    VZGuestInboxClose();
     if (gGuestShareSheetOpen)
         [self dismissViewControllerAnimated:NO completion:nil];
     gSoftwareKeyboardRequested = NO;
@@ -4905,13 +4908,47 @@ static void configureNetwork(id configuration, NSDictionary *options) {
                             UTF8String]);
 }
 
-static void configureDirectorySharing(id configuration,
+// Every VM with Guest Tools gets its own folder for iPad AirDrop, so that works
+// without a folder chosen by the user and keeps files out of those that are.
+// It is part of the VM's bundle and is deleted with it. Guest Tools look for
+// this name (vz/guest/VMAirDropInbox.m).
+static NSString * const VZTransferFolderName = @"iPad AirDrop";
+
+static NSString *transferFolder(NSString *bundlePath, NSDictionary *options) {
+    if (![options[VZVirtualMacGuestToolsEnabledKey] boolValue])
+        return nil;
+    NSString *path = [bundlePath
+        stringByAppendingPathComponent:VZTransferFolderName];
+    (void)mkdir(path.fileSystemRepresentation, 0777);
+    struct stat info;
+    if (lstat(path.fileSystemRepresentation, &info) != 0 ||
+        !S_ISDIR(info.st_mode) ||
+        access(path.fileSystemRepresentation, W_OK) != 0) {
+        printf("[VirtualMac] transfer folder unavailable errno=%d\n", errno);
+        return nil;
+    }
+    (void)chmod(path.fileSystemRepresentation, 0777);
+    return path;
+}
+
+static void configureDirectorySharing(id configuration, NSString *bundlePath,
                                       NSDictionary *options) {
     NSArray *shares = options[@"SharedDirectories"];
-    if (![shares isKindOfClass:NSArray.class] || shares.count == 0)
-        return;
+    if (![shares isKindOfClass:NSArray.class])
+        shares = @[];
     NSMutableDictionary *directories = [NSMutableDictionary dictionary];
     NSMutableArray *writable = [NSMutableArray array];
+    NSString *transfer = transferFolder(bundlePath, options);
+    if (transfer) {
+        // First, so a folder of the user's with this name gets a number.
+        id directory = ((id(*)(id, SEL, id, BOOL))objc_msgSend)(
+            m0(CLS("VZSharedDirectory"), "alloc"),
+            S("initWithURL:readOnly:"), fileURL(transfer), NO);
+        if (directory)
+            directories[VZTransferFolderName] = directory;
+        else
+            transfer = nil;
+    }
     for (NSDictionary *saved in shares) {
         NSString *path = saved[@"Path"];
         if (![path isKindOfClass:NSString.class] || !path.length)
@@ -4946,8 +4983,20 @@ static void configureDirectorySharing(id configuration,
     setObj(device, "setShare:", share);
     setObj(configuration, "setDirectorySharingDevices:", @[device]);
     // The macOS half is part of the Guest Tools.
-    if ([options[VZVirtualMacGuestToolsEnabledKey] boolValue])
+    if (transfer) {
+        // An earlier version used the user's folders for this.
+        for (NSString *path in writable)
+            [NSFileManager.defaultManager removeItemAtPath:[path
+                stringByAppendingPathComponent:@".VirtualMac-AirDrop"] error:nil];
+        VZGuestShareStart(@[transfer]);
+        dispatch_block_t open = ^{
+            VZGuestInboxOpen(VZVMSupportPath(), transfer);
+        };
+        if (NSThread.isMainThread) open();
+        else dispatch_async(dispatch_get_main_queue(), open);
+    } else if ([options[VZVirtualMacGuestToolsEnabledKey] boolValue]) {
         VZGuestShareStart(writable);
+    }
     printf("[VirtualMac] configured directory shares count=%lu tag=%s names=%s\n",
            (unsigned long)directories.count, tag.UTF8String,
            directories.allKeys.description.UTF8String);
@@ -5126,7 +5175,7 @@ static id makeConfiguration(NSString *bundlePath, NSDictionary *options,
     configureAudio(configuration, options);
     configureVideoToolbox(configuration, options);
     configureNetwork(configuration, options);
-    configureDirectorySharing(configuration, options);
+    configureDirectorySharing(configuration, bundlePath, options);
 
 #if EXPERIMENT_GDB_DEBUG
     if (!VZGuestRuntimePolicyConfigureDebugStub(configuration,
@@ -5800,6 +5849,7 @@ static void disconnectExternalDisplay(void) {
 
 @interface VirtualMacAppDelegate : UIResponder <UIApplicationDelegate>
 @property(nonatomic, retain) UIWindow *window;
+@property(nonatomic) BOOL receiveAlertShown;
 @end
 
 @implementation VirtualMacAppDelegate
@@ -6119,10 +6169,64 @@ static void disconnectExternalDisplay(void) {
     if (completionHandler) completionHandler(handled);
 }
 
+- (void)showReceiveAlert:(NSString *)title message:(NSString *)message
+{
+    UIAlertController *alert = [UIAlertController
+        alertControllerWithTitle:title message:message
+                  preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:VZL(@"OK")
+        style:UIAlertActionStyleDefault handler:nil]];
+    [VZTopPresentedController(self.window.rootViewController)
+        presentViewController:alert animated:YES completion:nil];
+}
+
+// A file from AirDrop, Files or another app's Share menu, for macOS.
+- (void)receiveFile:(NSURL *)url movable:(BOOL)movable
+{
+    NSString *name = url.lastPathComponent;
+    VZGuestInboxImport(VZVMSupportPath(), url, movable, ^(NSError *error) {
+        if (error) {
+            [self showReceiveAlert:VZL(@"Couldn’t Receive File") message:
+                [NSString stringWithFormat:@"%@\n%@", name,
+                    error.localizedDescription]];
+            return;
+        }
+        // macOS says so itself when it has the file. Opening a file can also
+        // launch the app, which may be about to start a VM.
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC),
+                       dispatch_get_main_queue(), ^{
+            if (self.receiveAlertShown || !VZGuestInboxIsWaiting(VZVMSupportPath()))
+                return;
+            self.receiveAlertShown = YES;  // once is enough for several files
+            [self showReceiveAlert:VZL(@"Saved for Your Virtual Mac") message:
+                [NSString stringWithFormat:VZL(@"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on."),
+                    name]];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC),
+                           dispatch_get_main_queue(), ^{
+                self.receiveAlertShown = NO;
+            });
+        });
+    });
+}
+
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url
              options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options
 {
-    (void)application; (void)options;
+    (void)application;
+    if (url.isFileURL) {
+        // iPadOS puts copies made for this app in its Inbox.
+        BOOL inPlace =
+            [options[UIApplicationOpenURLOptionsOpenInPlaceKey] boolValue];
+        NSString *inbox = [[NSSearchPathForDirectoriesInDomains(
+            NSDocumentDirectory, NSUserDomainMask, YES).firstObject
+                stringByAppendingPathComponent:@"Inbox"]
+                    stringByResolvingSymlinksInPath];
+        BOOL copy = inbox && [url.path.stringByResolvingSymlinksInPath
+            hasPrefix:[inbox stringByAppendingString:@"/"]];
+        printf("[VirtualMac] file opened in_place=%d inbox=%d\n", inPlace, copy);
+        [self receiveFile:url movable:!inPlace || copy];
+        return YES;
+    }
     if (![url.scheme isEqualToString:@"virtualmac"]) return NO;
     NSString *action = url.host.lowercaseString;
     // Developer-only visible UI checks for the touch keyboard. Keep these

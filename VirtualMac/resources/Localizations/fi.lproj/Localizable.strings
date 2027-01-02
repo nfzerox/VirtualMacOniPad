@@ -59,6 +59,7 @@
 "Could Not Save" = "Tallennus ei onnistunut";
 "Could Not Start Installer" = "Asennusohjelmaa ei voitu käynnistää";
 "Couldn’t Export Diagnostics" = "Diagnostiikkaa ei voitu viedä";
+"Couldn’t Receive File" = "Tiedostoa ei voitu vastaanottaa";
 "Create Github Issue" = "Luo ilmoitus Githubiin";
 "Create Virtual Mac" = "Luo virtuaalinen Mac";
 "Custom" = "Mukautettu";
@@ -193,6 +194,7 @@
 "Read & Write" = "Luku ja kirjoitus";
 "Read Only" = "Lue ainoastaan";
 "Reading restore image…" = "Palautuskuvaa luetaan…";
+"Received with iPad AirDrop" = "Vastaanotettu iPadin AirDropilla";
 "Recommended macOS Release" = "Suositeltu macOS-julkaisu";
 "Record the Problem" = "Tallenna ongelma";
 "Record the Problem Again" = "Tallenna ongelma uudelleen";
@@ -209,6 +211,7 @@
 "Save" = "Tallenna";
 "Save a ZIP file containing logs and crash reports." = "Tallenna lokit ja kaatumisraportit sisältävä ZIP-tiedosto.";
 "Save Diagnostics to Files" = "Tallenna diagnostiikka Tiedostot-appiin";
+"Saved for Your Virtual Mac" = "Tallennettu virtuaali-Maciasi varten";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Näytön tallennus alkoi vasta ongelman ilmenemisen jälkeen, joten tapahtunutta ei tallennettu.\n\nJatka tallennusta ja toista ongelman aiheuttaneet vaiheet. Kun tämä raportti tulee uudelleen näkyviin, tallenna diagnostiikka ja liitä sekä näytön tallenne että diagnostiikan ZIP-tiedosto Github-ilmoitukseen.";
 "Scroll with Two Fingers" = "Kahden sormen vieritys";
 "Scrolling Speed" = "Vieritysnopeus";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Voit varata tälle virtuaaliselle Macille %llu–%llu suoritinydintä. Suositus on %lu suoritinydintä.\n\nSuoritinydinten enimmäismäärän varaaminen ei takaa Virtual Macin parempaa suorituskykyä, sillä myös iPadOS tarvitsee suoritintehoa järjestelmätehtävien koordinointiin.";
 "Your changes to this Virtual Mac will not be saved." = "Tähän virtuaaliseen Maciin tekemiäsi muutoksia ei tallenneta.";
 "“%@” and all files stored in it will be permanently deleted." = "”%@” ja kaikki siihen tallennetut tiedostot poistetaan pysyvästi.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "”%@” on Lataukset-kansiossa, kun seuraavan kerran käynnistät virtuaali-Macin, jossa vierastyökalut ovat käytössä.";

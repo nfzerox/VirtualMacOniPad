@@ -59,6 +59,7 @@
 "Could Not Save" = "सेव नहीं हो सका";
 "Could Not Start Installer" = "इंस्टॉलर शुरू नहीं हो सका";
 "Couldn’t Export Diagnostics" = "डायग्नोस्टिक्स एक्सपोर्ट नहीं हो सके";
+"Couldn’t Receive File" = "फ़ाइल प्राप्त नहीं की जा सकी";
 "Create Github Issue" = "Github पर समस्या बनाएं";
 "Create Virtual Mac" = "वर्चुअल Mac बनाएँ";
 "Custom" = "कस्टम";
@@ -193,6 +194,7 @@
 "Read & Write" = "पढ़ें और लिखें";
 "Read Only" = "केवल पढ़ने योग्य";
 "Reading restore image…" = "रीस्टोर इमेज पढ़ी जा रही है…";
+"Received with iPad AirDrop" = "iPad के AirDrop से प्राप्त";
 "Recommended macOS Release" = "सुझाया गया macOS रिलीज़";
 "Record the Problem" = "समस्या रिकॉर्ड करें";
 "Record the Problem Again" = "समस्या को फिर से रिकॉर्ड करें";
@@ -209,6 +211,7 @@
 "Save" = "सहेजें";
 "Save a ZIP file containing logs and crash reports." = "लॉग और क्रैश रिपोर्ट वाली ZIP फ़ाइल सहेजें।";
 "Save Diagnostics to Files" = "डायग्नोस्टिक्स को Files में सेव करें";
+"Saved for Your Virtual Mac" = "आपके वर्चुअल Mac के लिए सहेजा गया";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "समस्या होने के बाद स्क्रीन रिकॉर्डिंग शुरू हुई, इसलिए जो हुआ वह रिकॉर्ड नहीं हुआ।\n\nरिकॉर्डिंग जारी रखें और समस्या उत्पन्न करने वाले चरण दोहराएँ। जब यह रिपोर्ट फिर दिखाई दे, तो डायग्नोस्टिक्स सहेजें और स्क्रीन रिकॉर्डिंग तथा डायग्नोस्टिक्स ZIP दोनों को अपने Github मुद्दे में संलग्न करें।";
 "Scroll with Two Fingers" = "टू-फिंगर टच स्क्रॉलिंग";
 "Scrolling Speed" = "स्क्रॉल गति";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "आप इस वर्चुअल Mac को %llu से %llu प्रोसेसर कोर दे सकते हैं; %lu प्रोसेसर कोर अनुशंसित हैं।\n\nअधिकतम संख्या में प्रोसेसर कोर देने से Virtual Mac का प्रदर्शन बेहतर होने की गारंटी नहीं है, क्योंकि iPadOS को भी सिस्टम के कार्यों को संभालने के लिए प्रोसेसिंग क्षमता चाहिए।";
 "Your changes to this Virtual Mac will not be saved." = "इस वर्चुअल Mac में आपके बदलाव सेव नहीं होंगे।";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” और उसमें रखी सभी फ़ाइलें स्थायी रूप से हटा दी जाएँगी।";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "अगली बार गेस्ट टूल्स चालू रखकर वर्चुअल Mac शुरू करने पर “%@” डाउनलोड में मिलेगी।";

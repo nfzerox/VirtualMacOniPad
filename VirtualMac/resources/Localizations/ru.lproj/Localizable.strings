@@ -59,6 +59,7 @@
 "Could Not Save" = "Не удалось сохранить";
 "Could Not Start Installer" = "Не удалось запустить установщик";
 "Couldn’t Export Diagnostics" = "Не удалось экспортировать диагностику";
+"Couldn’t Receive File" = "Не удалось получить файл";
 "Create Github Issue" = "Создать обращение на Github";
 "Create Virtual Mac" = "Создать Виртуальный Mac";
 "Custom" = "Пользовательская";
@@ -193,6 +194,7 @@
 "Read & Write" = "Чтение и запись";
 "Read Only" = "Только для чтения";
 "Reading restore image…" = "Чтение образа восстановления…";
+"Received with iPad AirDrop" = "Получено через AirDrop на iPad";
 "Recommended macOS Release" = "Рекомендуемый выпуск macOS";
 "Record the Problem" = "Записать проблему";
 "Record the Problem Again" = "Запишите проблему еще раз";
@@ -209,6 +211,7 @@
 "Save" = "Сохранить";
 "Save a ZIP file containing logs and crash reports." = "Сохраните ZIP-файл с журналами и отчетами о сбоях.";
 "Save Diagnostics to Files" = "Сохранить диагностику в «Файлы»";
+"Saved for Your Virtual Mac" = "Сохранено для виртуального Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Запись экрана началась после возникновения проблемы, поэтому произошедшее не было записано.\n\nПродолжайте запись и повторите действия, вызвавшие проблему. Когда этот отчет появится снова, сохраните диагностику и прикрепите к обращению на Github запись экрана и ZIP-архив диагностики.";
 "Scroll with Two Fingers" = "Прокрутка двумя пальцами";
 "Scrolling Speed" = "Скорость прокрутки";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Этому виртуальному Mac можно выделить от %llu до %llu ядер процессора. Рекомендуемое количество — %lu.\n\nВыделение максимального количества ядер процессора не гарантирует повышение производительности Virtual Mac, поскольку iPadOS также требуется вычислительная мощность для координации системных задач.";
 "Your changes to this Virtual Mac will not be saved." = "Изменения этого виртуального Mac не будут сохранены.";
 "“%@” and all files stored in it will be permanently deleted." = "«%@» и все файлы в нём будут удалены без возможности восстановления.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "Файл «%@» появится в папке «Загрузки» при следующем запуске виртуального Mac с включенными гостевыми инструментами.";

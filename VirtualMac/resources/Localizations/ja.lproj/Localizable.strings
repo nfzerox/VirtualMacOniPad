@@ -59,6 +59,7 @@
 "Could Not Save" = "保存できませんでした";
 "Could Not Start Installer" = "インストーラを開始できませんでした";
 "Couldn’t Export Diagnostics" = "診断情報を書き出せませんでした";
+"Couldn’t Receive File" = "ファイルを受信できませんでした";
 "Create Github Issue" = "Githubで問題を報告";
 "Create Virtual Mac" = "仮想Macを作成";
 "Custom" = "カスタム";
@@ -193,6 +194,7 @@
 "Read & Write" = "読み／書き";
 "Read Only" = "読み出しのみ";
 "Reading restore image…" = "復元イメージを読み込み中…";
+"Received with iPad AirDrop" = "iPadのAirDropで受信しました";
 "Recommended macOS Release" = "推奨macOSリリース";
 "Record the Problem" = "問題を収録";
 "Record the Problem Again" = "問題をもう一度収録";
@@ -209,6 +211,7 @@
 "Save" = "保存";
 "Save a ZIP file containing logs and crash reports." = "ログとクラッシュレポートを含むZIPファイルを保存します。";
 "Save Diagnostics to Files" = "診断情報を「ファイル」に保存";
+"Saved for Your Virtual Mac" = "仮想Mac用に保存しました";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "問題の発生後に画面収録が始まったため、発生時の状況は記録されていません。\n\n収録を続けたまま、問題が発生した手順を繰り返してください。このレポートが再び表示されたら、診断を保存し、画面収録と診断ZIPの両方をGithubの問題に添付してください。";
 "Scroll with Two Fingers" = "2本指のタッチでスクロール";
 "Scrolling Speed" = "スクロール速度";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "この仮想Macには%llu〜%llu個のプロセッサコアを割り当てられます。推奨値は%lu個です。\n\nプロセッサコアを最大数まで割り当てても仮想Macの性能が向上するとは限りません。iPadOSもシステムタスクの処理にプロセッサ性能を必要とします。";
 "Your changes to this Virtual Mac will not be saved." = "この仮想Macへの変更は保存されません。";
 "“%@” and all files stored in it will be permanently deleted." = "「%@」とその中に保存されているすべてのファイルは完全に削除されます。";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "次回、ゲストツールがオンの仮想Macを起動すると、“%@”が「ダウンロード」に入ります。";

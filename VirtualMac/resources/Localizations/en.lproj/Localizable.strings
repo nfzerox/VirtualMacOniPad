@@ -59,6 +59,7 @@
 "Could Not Save" = "Could Not Save";
 "Could Not Start Installer" = "Could Not Start Installer";
 "Couldn’t Export Diagnostics" = "Couldn’t Export Diagnostics";
+"Couldn’t Receive File" = "Couldn’t Receive File";
 "Create Github Issue" = "Create Github Issue";
 "Create Virtual Mac" = "Create Virtual Mac";
 "Custom" = "Custom";
@@ -193,6 +194,7 @@
 "Read & Write" = "Read & Write";
 "Read Only" = "Read Only";
 "Reading restore image…" = "Reading restore image…";
+"Received with iPad AirDrop" = "Received with iPad AirDrop";
 "Recommended macOS Release" = "Recommended macOS Release";
 "Record the Problem" = "Record the Problem";
 "Record the Problem Again" = "Record the Problem Again";
@@ -209,6 +211,7 @@
 "Save" = "Save";
 "Save a ZIP file containing logs and crash reports." = "Save a ZIP file containing logs and crash reports.";
 "Save Diagnostics to Files" = "Save Diagnostics to Files";
+"Saved for Your Virtual Mac" = "Saved for Your Virtual Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue.";
 "Scroll with Two Fingers" = "Scroll with Two Fingers";
 "Scrolling Speed" = "Scrolling Speed";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks.";
 "Your changes to this Virtual Mac will not be saved." = "Your changes to this Virtual Mac will not be saved.";
 "“%@” and all files stored in it will be permanently deleted." = "“%@” and all files stored in it will be permanently deleted.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on.";

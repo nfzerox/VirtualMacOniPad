@@ -44,7 +44,8 @@ Magic Keyboard is not required because you can also use the touchscreen and virt
 - To access the virtual keyboard, tap the keyboard icon. If the virtual keyboard gets in the way, press and hold the bottom-right icon to switch to Floating mode.
 - If the HUD gets in the way, move it to a different corner or hide it from the More menu. To show it again, press and hold the Virtual Mac icon on the iPad Home Screen, then tap Show Virtual Mac Controls.
 - To automatically start up your virtual Mac, enable System Settings > Users & Groups > Automatically log in, and set System Settings > Lock Screen to Never. Then in Virtual Mac's in-app Settings, change Start on Launch from Show Library to the name of your virtual Mac. To show library again, press and hold the Virtual Mac icon on the iPad Home Screen, then tap Show Library.
-- To send files from macOS with the iPad's AirDrop, right click them and choose Share > Send with iPad AirDrop. This needs Guest Tools and a shared folder with Read Only off. If it isn't in the menu, turn it on in macOS System Settings > General > Login Items & Extensions > Sharing.
+- To send files from macOS with the iPad's AirDrop, right click them and choose Share > Send with iPad AirDrop. This needs Guest Tools. If it isn't in the menu, turn it on in macOS System Settings > General > Login Items & Extensions > Sharing.
+- To receive files in macOS with the iPad's AirDrop, accept them on the iPad and open them in Virtual Mac. They go to Downloads in macOS. For photos and videos, which iPadOS saves to Photos, or any other file, use the iPad's Share menu and choose Virtual Mac. This also needs Guest Tools.
 - If your Magic Keyboard doesn't have a hardware Escape key, press Command + Period (⌘ + .) instead. You can also map another key to Escape in Settings > General > Keyboard > Hardware Keyboard > Modifier Keys.
 
 ### Does Virtual Mac on iPad work on iPhone?

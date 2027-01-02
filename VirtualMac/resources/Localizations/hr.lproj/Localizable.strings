@@ -59,6 +59,7 @@
 "Could Not Save" = "Nije moguće spremiti";
 "Could Not Start Installer" = "Instalacijski program nije moguće pokrenuti";
 "Couldn’t Export Diagnostics" = "Nije moguće izvesti dijagnostiku";
+"Couldn’t Receive File" = "Datoteka nije primljena";
 "Create Github Issue" = "Izradi prijavu na Githubu";
 "Create Virtual Mac" = "Izradi Virtualni Mac";
 "Custom" = "Prilagođeno";
@@ -193,6 +194,7 @@
 "Read & Write" = "Čitanje i pisanje";
 "Read Only" = "Samo za čitanje";
 "Reading restore image…" = "Čitanje slike za obnovu…";
+"Received with iPad AirDrop" = "Primljeno putem AirDropa na iPadu";
 "Recommended macOS Release" = "Preporučeno izdanje macOS-a";
 "Record the Problem" = "Snimi problem";
 "Record the Problem Again" = "Ponovno snimite problem";
@@ -209,6 +211,7 @@
 "Save" = "Spremi";
 "Save a ZIP file containing logs and crash reports." = "Spremite ZIP datoteku koja sadrži zapise i izvješća o rušenju.";
 "Save Diagnostics to Files" = "Spremi dijagnostiku u Datoteke";
+"Saved for Your Virtual Mac" = "Spremljeno za vaš virtualni Mac";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "Snimanje zaslona pokrenuto je nakon pojave problema pa nije zabilježilo što se dogodilo.\n\nNastavite snimati i ponovite korake koji su uzrokovali problem. Kada se ovo izvješće ponovno pojavi, spremite dijagnostiku i svojoj prijavi na Githubu priložite snimku zaslona i dijagnostičku ZIP datoteku.";
 "Scroll with Two Fingers" = "Pomicanje dodirom s dva prsta";
 "Scrolling Speed" = "Brzina pomicanja";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Ovom virtualnom Macu možete dodijeliti između %llu i %llu procesorskih jezgri; preporučeni broj je %lu.\n\nDodjeljivanje maksimalnog broja procesorskih jezgri ne jamči bolje performanse u aplikaciji Virtual Mac jer i iPadOS treba procesorsku snagu za koordiniranje sistemskih zadataka.";
 "Your changes to this Virtual Mac will not be saved." = "Vaše promjene na ovom Virtualnom Macu neće se spremiti.";
 "“%@” and all files stored in it will be permanently deleted." = "„%@” i sve datoteke pohranjene u njemu trajno će se izbrisati.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "“%@” bit će u Preuzimanjima kada sljedeći put pokrenete virtualni Mac s uključenim alatima za gosta.";

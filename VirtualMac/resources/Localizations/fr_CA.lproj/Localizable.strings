@@ -59,6 +59,7 @@
 "Could Not Save" = "Impossible d’enregistrer";
 "Could Not Start Installer" = "Impossible de démarrer le programme d’installation";
 "Couldn’t Export Diagnostics" = "Impossible d’exporter les diagnostics";
+"Couldn’t Receive File" = "Impossible de recevoir le fichier";
 "Create Github Issue" = "Créer un signalement sur Github";
 "Create Virtual Mac" = "Créer un Mac virtuel";
 "Custom" = "Personnalisé";
@@ -193,6 +194,7 @@
 "Read & Write" = "Lecture et écriture";
 "Read Only" = "Lecture seule";
 "Reading restore image…" = "Lecture de l’image de restauration…";
+"Received with iPad AirDrop" = "Reçu avec AirDrop de l’iPad";
 "Recommended macOS Release" = "Version recommandée de macOS";
 "Record the Problem" = "Enregistrer le problème";
 "Record the Problem Again" = "Enregistrer à nouveau le problème";
@@ -209,6 +211,7 @@
 "Save" = "Enregistrer";
 "Save a ZIP file containing logs and crash reports." = "Enregistrez un fichier ZIP contenant les journaux et les rapports de plantage.";
 "Save Diagnostics to Files" = "Enregistrer les diagnostics dans Fichiers";
+"Saved for Your Virtual Mac" = "Enregistré pour votre Mac virtuel";
 "Screen Recording started after the problem occurred, so it did not capture what happened.\n\nKeep recording, then repeat the steps that caused the problem. When this report appears again, save the diagnostics and attach both the screen recording and diagnostics ZIP to your Github issue." = "L’enregistrement d’écran a commencé après le problème et n’a donc pas capturé ce qui s’est passé.\n\nContinuez l’enregistrement, puis répétez les étapes à l’origine du problème. Lorsque ce rapport réapparaît, enregistrez le diagnostic et joignez l’enregistrement d’écran ainsi que le fichier ZIP de diagnostic à votre signalement Github.";
 "Scroll with Two Fingers" = "Défilement tactile à deux doigts";
 "Scrolling Speed" = "Vitesse de défilement";
@@ -319,3 +322,4 @@
 "You can assign between %llu and %llu processor cores to this Virtual Mac, with %lu processor cores as the recommendation.\n\nMaxing out processor core assignment does not guarantee improved performance in Virtual Mac, as iPadOS also needs processor power to coordinate underlying tasks." = "Vous pouvez attribuer entre %llu et %llu cœurs de processeur à ce Mac virtuel. La valeur recommandée est de %lu cœurs.\n\nAttribuer le nombre maximal de cœurs de processeur ne garantit pas de meilleures performances dans Virtual Mac, car iPadOS a également besoin de puissance de traitement pour coordonner les tâches système.";
 "Your changes to this Virtual Mac will not be saved." = "Vos modifications apportées à ce Mac virtuel ne seront pas enregistrées.";
 "“%@” and all files stored in it will be permanently deleted." = "« %@ » et tous les fichiers qu’il contient seront définitivement supprimés.";
+"“%@” will be in Downloads the next time you start a Virtual Mac with Guest Tools turned on." = "« %@ » sera dans Téléchargements au prochain démarrage d’un Mac virtuel avec les outils d’invité activés.";
